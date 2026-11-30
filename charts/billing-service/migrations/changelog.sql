@@ -71,3 +71,25 @@ CREATE TABLE IF NOT EXISTS invoice_snapshot (
     state        jsonb        NOT NULL,
     taken_at     timestamptz  NOT NULL
 );
+
+-- changeset billing-service:006-create-idempotency-keys
+-- Request-idempotency store for the side-effecting invoice operations (create, pay). A key is
+-- reserved IN_PROGRESS before the work runs and marked COMPLETED with an encoded result (the invoice
+-- id, or the payment status) once it succeeds, so a retry replays instead of raising a second invoice
+-- or attempting a second charge. expires_at bounds a stuck reservation: a crashed run's IN_PROGRESS
+-- row becomes reclaimable after it. Column names/types match IdempotencyKeyEntity
+-- (com.project.billing.adapter.out.persistence.idempotency) so ddl-auto=validate passes.
+CREATE TABLE IF NOT EXISTS idempotency_keys (
+    idempotency_key varchar(200)  PRIMARY KEY,
+    fingerprint     varchar(64)   NOT NULL,
+    status          varchar(16)   NOT NULL,
+    result          text,
+    expires_at      timestamptz   NOT NULL,
+    created_at      timestamptz   NOT NULL,
+    updated_at      timestamptz   NOT NULL
+);
+
+-- changeset billing-service:007-index-idempotency-keys-expiry
+-- Backs reclaiming expired IN_PROGRESS reservations (and a future TTL cleanup job).
+CREATE INDEX IF NOT EXISTS idempotency_keys_expires_at_idx
+    ON idempotency_keys (expires_at);
