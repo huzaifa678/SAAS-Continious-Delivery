@@ -27,6 +27,7 @@ spec:
       {{- end }}
     spec:
       serviceAccountName: {{ (.Values.serviceAccount | default dict).name | default $svc }}
+      terminationGracePeriodSeconds: {{ (.Values.lifecycle | default dict).terminationGracePeriodSeconds | default 30 }}
       containers:
       - name: {{ $svc }}
         image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
@@ -64,6 +65,17 @@ spec:
           periodSeconds: {{ .Values.readinessProbe.periodSeconds }}
           failureThreshold: 3
           timeoutSeconds: 1
+        {{- $lc := .Values.lifecycle | default dict }}
+        {{- if gt (int ($lc.preStopSleepSeconds | default 10)) 0 }}
+        lifecycle:
+          preStop:
+            # The pod is already removed from the Service/mesh endpoints when preStop
+            # runs; this sleep lets the dataplane stop routing before the app receives
+            # SIGTERM, so in-flight requests drain instead of hitting connection resets.
+            # The app's own graceful shutdown finishes anything still in flight.
+            sleep:
+              seconds: {{ $lc.preStopSleepSeconds | default 10 }}
+        {{- end }}
   strategy:
     canary:
       canaryService: {{ $svc }}-canary
