@@ -1,0 +1,22 @@
+{{- $svc := "api-gateway" }}
+{{- if (.Values.apiGateway.pdb | default dict).enabled }}
+{{- $pdb := .Values.apiGateway.pdb }}
+# Guards the edge gateway during voluntary disruptions (node drains, autoscaler
+# scale-down, AMI upgrades). Selects both slots (app: api-gateway) so a drain can't 
+# take the active slot fully down.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $svc }}
+  labels:
+    app: {{ $svc }}
+spec:
+  {{- if $pdb.minAvailable }}
+  minAvailable: {{ $pdb.minAvailable }}
+  {{- else }}
+  maxUnavailable: {{ $pdb.maxUnavailable | default 1 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      app: {{ $svc }}
+{{- end }}

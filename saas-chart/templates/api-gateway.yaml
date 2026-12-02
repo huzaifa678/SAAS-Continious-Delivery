@@ -12,7 +12,7 @@ metadata:
     app: {{ $svc }}
     slot: {{ $slot }}
 spec:
-  replicas: {{ if $active }}{{ $.Values.apiGateway.replicas }}{{ else }}0{{ end }}
+  replicas: {{ if $active }}{{ $.Values.apiGateway.replicas }}{{ else }}{{ $bg.previewReplicas | default 0 }}{{ end }}
   selector:
     matchLabels:
       app: {{ $svc }}
@@ -30,6 +30,7 @@ spec:
         {{- end }}
       {{- end }}
     spec:
+      terminationGracePeriodSeconds: {{ ($.Values.apiGateway.lifecycle | default dict).terminationGracePeriodSeconds | default 30 }}
       containers:
       - name: {{ $svc }}
         image: {{ if $active }}{{ $.Values.image.repository }}:{{ $.Values.image.tag }}{{ else }}{{ $bg.previewImage | default (printf "%s:%s" $.Values.image.repository $.Values.image.tag) }}{{ end }}
@@ -72,6 +73,17 @@ spec:
           periodSeconds: {{ $.Values.apiGateway.readinessProbe.periodSeconds }}
           failureThreshold: 3
           timeoutSeconds: 1
+        {{- $lc := $.Values.apiGateway.lifecycle | default dict }}
+        {{- if gt (int ($lc.preStopSleepSeconds | default 10)) 0 }}
+        lifecycle:
+          preStop:
+            # Native sleep action — the gateway image is FROM scratch (no /bin/sh for
+            # an exec hook). The pod is already out of the Service/HTTPRoute endpoints
+            # when preStop runs, so this lets the NLB/NGF stop routing before SIGTERM;
+            # the Go server then drains in-flight requests via http.Server.Shutdown.
+            sleep:
+              seconds: {{ $lc.preStopSleepSeconds | default 10 }}
+        {{- end }}
 ---
 {{- end }}
 apiVersion: v1
@@ -81,6 +93,45 @@ metadata:
 spec:
   selector:
     app: {{ $svc }}
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: http
+    name: http
+  type: ClusterIP
+---
+# Per-slot Services give NGINX Gateway Fabric two distinct backends to weight between
+# (mesh-independent blue/green). Each selects a single slot so the HTTPRoute can shift
+# edge traffic by weight without touching the shared {{ .Values.apiService }} Service.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.apiService }}-blue
+  labels:
+    app: {{ $svc }}
+    slot: blue
+spec:
+  selector:
+    app: {{ $svc }}
+    slot: blue
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: http
+    name: http
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.apiService }}-green
+  labels:
+    app: {{ $svc }}
+    slot: green
+spec:
+  selector:
+    app: {{ $svc }}
+    slot: green
   ports:
   - protocol: TCP
     port: 80

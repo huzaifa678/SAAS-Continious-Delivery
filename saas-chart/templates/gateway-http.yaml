@@ -1,5 +1,8 @@
 ---
 {{- if .Values.gateway.enabled }}
+{{- $bg := .Values.apiGateway.blueGreen }}
+{{- $blueWeight := int (ternary $bg.activeWeight $bg.previewWeight (eq $bg.activeSlot "blue")) }}
+{{- $greenWeight := int (ternary $bg.activeWeight $bg.previewWeight (eq $bg.activeSlot "green")) }}
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -14,7 +17,16 @@ spec:
         - path:
             type: PathPrefix
             value: /
+      # Weighted blue/green through NGINX Gateway Fabric (no mesh). The active slot
+      # carries activeWeight, the preview slot previewWeight. Ordering to avoid 5xx:
+      # scale the preview up first (blueGreen.previewReplicas) and wait for it to be
+      # Ready, THEN raise previewWeight; a backend at weight 0 receives no traffic even
+      # with zero endpoints. Promote by flipping activeSlot (preview then scales to 0).
       backendRefs:
-        - name: {{ .Values.apiService }}
+        - name: {{ .Values.apiService }}-blue
           port: 80
+          weight: {{ $blueWeight }}
+        - name: {{ .Values.apiService }}-green
+          port: 80
+          weight: {{ $greenWeight }}
 {{- end }}
