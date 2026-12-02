@@ -2,6 +2,24 @@
 replicas: 2
 port: 8083
 
+# Graceful shutdown. On termination the pod is removed from Service/mesh endpoints,
+# preStop waits for the dataplane to stop routing, then the app drains within the
+# grace period.
+lifecycle:
+  # agent serves REST/SSE. SSE streams are long-lived, so the grace period is
+  # larger: on SIGTERM the app should stop accepting new turns and complete/close
+  # active SseEmitters so clients reconnect to the new pods. Bound the app shutdown
+  # (Spring: server.shutdown=graceful + spring.lifecycle.timeout-per-shutdown-phase,
+  # e.g. 60s) so it force-closes lingering streams rather than waiting the full grace.
+  preStopSleepSeconds: 10
+  terminationGracePeriodSeconds: 90
+
+# Protects the service during node drains / autoscaler scale-down (separate from
+# rollout surge). With 2 replicas, minAvailable 1 lets one pod be evicted at a time.
+pdb:
+  enabled: true
+  minAvailable: 1
+
 externalSecret:
   enabled: true
 
