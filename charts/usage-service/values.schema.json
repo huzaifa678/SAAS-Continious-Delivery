@@ -2,6 +2,23 @@
   "$schema": "https://json-schema.org/draft-07/schema",
   "title": "usage-service values",
   "$defs": {
+    "Lifecycle": {
+      "type": "object",
+      "properties": {
+        "preStopSleepSeconds": { "type": "integer", "minimum": 0 },
+        "terminationGracePeriodSeconds": { "type": "integer", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "Pdb": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "minAvailable": { "type": ["integer", "string"] },
+        "maxUnavailable": { "type": ["integer", "string"] }
+      },
+      "additionalProperties": false
+    },
     "CircuitBreaking": {
       "type": "object",
       "properties": {
@@ -681,6 +698,12 @@
         },
         "externalSecret": {
           "$ref": "#/$defs/ExternalSecret"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/Lifecycle"
+        },
+        "pdb": {
+          "$ref": "#/$defs/Pdb"
         }
       },
       "additionalProperties": false

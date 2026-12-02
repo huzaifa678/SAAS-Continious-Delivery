@@ -2,6 +2,27 @@
 replicas: 2
 port: 8083
 
+# Graceful shutdown.
+lifecycle:
+  # This chart runs the FastAPI read API (uvicorn) — an HTTP workload, so the preStop
+  # sleep covers endpoint de-registration and uvicorn drains in-flight requests on
+  # SIGTERM within the grace period.
+  preStopSleepSeconds: 10
+  terminationGracePeriodSeconds: 30
+  #
+  # Kafka consumer / ETL workloads (event-driven, no ingress) must drain differently:
+  #   preStopSleepSeconds: 0            # no endpoints to de-register — a sleep only delays shutdown
+  #   terminationGracePeriodSeconds: 45 # let the current batch finish, commit offsets,
+  #                                     # and close the consumer so it leaves the group
+  #                                     # cleanly (no mid-batch offset loss / rebalance storm)
+  # The app must handle SIGTERM: stop the poll loop, commit, then consumer.close().
+
+# Protects the read API during node drains / autoscaler scale-down (separate from
+# rollout surge). With 2 replicas, minAvailable 1 lets one pod be evicted at a time.
+pdb:
+  enabled: true
+  minAvailable: 1
+
 image:
   repository: "533267178572.dkr.ecr.us-east-1.amazonaws.com/usage-service"
   tag: "latest"
