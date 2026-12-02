@@ -1,0 +1,22 @@
+{{- $svc := "billing-service" }}
+{{- if (.Values.pdb | default dict).enabled }}
+# Guards voluntary disruptions (node drains, cluster-autoscaler scale-down, AMI
+# upgrades) separate from rollout surge. Keeps at least minAvailable pods serving
+# so a drain can't take the whole service down at once.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $svc }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: {{ $svc }}
+spec:
+  {{- if .Values.pdb.minAvailable }}
+  minAvailable: {{ .Values.pdb.minAvailable }}
+  {{- else }}
+  maxUnavailable: {{ .Values.pdb.maxUnavailable | default 1 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      app: {{ $svc }}
+{{- end }}

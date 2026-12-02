@@ -2,6 +2,19 @@
 replicas: 2
 port: 8082
 
+# Graceful shutdown. On termination the pod is first removed from Service/mesh
+# endpoints, then preStop waits preStopSleepSeconds for the dataplane to stop
+# routing, then the app drains in-flight work on SIGTERM within the grace period.
+lifecycle:
+  preStopSleepSeconds: 10
+  terminationGracePeriodSeconds: 30
+
+# Protects the service during node drains / autoscaler scale-down (separate from
+# rollout surge). With 2 replicas, minAvailable 1 lets one pod be evicted at a time.
+pdb:
+  enabled: true
+  minAvailable: 1
+
 image:
   repository: "533267178572.dkr.ecr.us-east-1.amazonaws.com/billing-service"
   tag: "latest"
