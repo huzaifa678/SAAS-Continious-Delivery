@@ -93,3 +93,60 @@ CREATE TABLE IF NOT EXISTS idempotency_keys (
 -- Backs reclaiming expired IN_PROGRESS reservations (and a future TTL cleanup job).
 CREATE INDEX IF NOT EXISTS idempotency_keys_expires_at_idx
     ON idempotency_keys (expires_at);
+
+-- changeset billing-service:008-create-webhook-endpoints
+-- Per-customer webhook registry: where billing POSTs invoice events, which events each endpoint is
+-- subscribed to (event_types is a comma-separated list of WebhookEventType names), the HMAC signing
+-- secret those deliveries are signed with, and whether it is enabled. Plain CRUD config (not
+-- event-sourced). Column names/types match WebhookEndpointJpaEntity
+-- (com.project.billing.adapter.out.persistence.webhook) so ddl-auto=validate passes.
+CREATE TABLE IF NOT EXISTS webhook_endpoints (
+    id             uuid          PRIMARY KEY,
+    customer_id    uuid          NOT NULL,
+    url            varchar(2048) NOT NULL,
+    signing_secret varchar(128)  NOT NULL,
+    event_types    varchar(512)  NOT NULL,
+    enabled        boolean       NOT NULL,
+    created_at     timestamptz   NOT NULL,
+    updated_at     timestamptz   NOT NULL
+);
+
+-- changeset billing-service:009-index-webhook-endpoints-customer
+-- Backs listing a customer's endpoints (management API) and the consumer's fan-out lookup of the
+-- endpoints to notify for an event.
+CREATE INDEX IF NOT EXISTS webhook_endpoints_customer_id_idx
+    ON webhook_endpoints (customer_id);
+
+-- changeset billing-service:010-create-webhook-deliveries
+-- Outbound webhook delivery queue. One row per (invoice event, subscribed endpoint): the signed JSON
+-- payload to POST and its delivery state (PENDING -> DELIVERED | DEAD), with attempt count, the next
+-- due time for retry/backoff, and the last error. Populated by the billing.invoice.* ingestion
+-- consumer (group billing-webhooks); drained by the delivery worker (Phase 3). Operational state, not
+-- event-sourced. Column names/types match WebhookDeliveryJpaEntity
+-- (com.project.billing.adapter.out.persistence.webhook) so ddl-auto=validate passes.
+--
+-- source_event_id is the originating billing event id; the unique (source_event_id, endpoint_id)
+-- constraint makes fan-out idempotent under at-least-once consumption — a redelivered event cannot
+-- enqueue a second POST to the same endpoint.
+CREATE TABLE IF NOT EXISTS webhook_deliveries (
+    id              uuid         PRIMARY KEY,
+    endpoint_id     uuid         NOT NULL,
+    customer_id     uuid         NOT NULL,
+    event_type      varchar(32)  NOT NULL,
+    source_event_id uuid         NOT NULL,
+    payload         text         NOT NULL,
+    status          varchar(16)  NOT NULL,
+    attempts        integer      NOT NULL,
+    next_attempt_at timestamptz  NOT NULL,
+    last_error      text,
+    created_at      timestamptz  NOT NULL,
+    updated_at      timestamptz  NOT NULL,
+    CONSTRAINT webhook_deliveries_event_endpoint_uq UNIQUE (source_event_id, endpoint_id)
+);
+
+-- changeset billing-service:011-index-webhook-deliveries-due
+-- Backs the delivery worker's poll for due work: the next PENDING deliveries in due order. Partial
+-- index stays small by excluding terminal (DELIVERED/DEAD) rows.
+CREATE INDEX IF NOT EXISTS webhook_deliveries_due_idx
+    ON webhook_deliveries (next_attempt_at)
+    WHERE status = 'PENDING';
