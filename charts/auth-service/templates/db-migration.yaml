@@ -57,8 +57,10 @@ spec:
           imagePullPolicy: Always
           # npx is stripped from the runtime image, so invoke the Prisma CLI via the
           # node_modules/.bin shim npm/pnpm always create (version-proof, unlike the
-          # package's internal build path). `migrate deploy` reads DATABASE_URL (injected
-          # below) via the datasource url in prisma/schema.prisma.
+          # package's internal build path). Under Prisma 7, `migrate deploy` reads the
+          # datasource url from prisma.config.ts (the schema's datasource `url` is no
+          # longer supported); the config resolves it from DATABASE_URL (injected below).
+          # The service image ships prisma.config.ts at /app alongside prisma/.
           command: ["./node_modules/.bin/prisma", "migrate", "deploy"]
           envFrom:
             - secretRef:
