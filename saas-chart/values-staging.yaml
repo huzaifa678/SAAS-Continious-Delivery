@@ -6,7 +6,7 @@ istio:
   revision: ""
 image:
   repository: "533267178572.dkr.ecr.us-east-1.amazonaws.com/api-gateway"
-  tag: "sha-eef29ee0bf3fe1d1fb864d5ee3488740f0e00744"
+  tag: "sha-0cb76b2120fd3ec80228fc36873e98f18647fe5e"
 apiGateway:
   replicas: 2
   circuitBreaking:
