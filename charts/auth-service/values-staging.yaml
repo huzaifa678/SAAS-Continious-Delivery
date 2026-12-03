@@ -2,7 +2,7 @@
 replicas: 2
 image:
   repository: "533267178572.dkr.ecr.us-east-1.amazonaws.com/auth-service"
-  tag: "sha-b25b1d00dfb4b24fc966019c61617b54475d505d"
+  tag: "sha-1669f16720fe671021119b413af97d754d6a7758"
 istio:
   enabled: true
   revision: ""
@@ -56,7 +56,6 @@ keda:
       metricType: Utilization
       metadata:
         value: "80"
-
 security:
   ciliumEgress:
     # Cilium toFQDNs needs the DNS-visibility rule to ALLOW resolving the endpoint
