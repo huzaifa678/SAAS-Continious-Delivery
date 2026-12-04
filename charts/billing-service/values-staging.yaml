@@ -2,7 +2,7 @@
 replicas: 2
 image:
   repository: "533267178572.dkr.ecr.us-east-1.amazonaws.com/billing-service"
-  tag: "sha-d69e1697e469012d6475b00a1cba8145bc7858b1"
+  tag: "sha-b2c54ccb2ed7e588a9f6095ecf7fafd0793c4f78"
 istio:
   enabled: true
   revision: ""
@@ -61,7 +61,6 @@ database:
   enabled: true
   migrations:
     enabled: true
-
 security:
   ciliumEgress:
     # Cilium toFQDNs needs the DNS-visibility rule to ALLOW resolving the endpoint
