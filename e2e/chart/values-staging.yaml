@@ -1,6 +1,6 @@
 ---
 image:
-  tag: "sha-ba6d23b4adff2caef6209d52718517f8679b4c3b"
+  tag: "sha-ec25c6d46f6bb1901b5d6f0de02c7a5ddd632cc5"
 config:
   kafkaSecurity: "MSK_IAM"
   awsRegion: "us-east-1"
