@@ -9,7 +9,7 @@ airflow:
     - name: USAGE_ETL_IMAGE_REPO
       value: "533267178572.dkr.ecr.us-east-1.amazonaws.com/usage-service"
     - name: USAGE_ETL_IMAGE_TAG
-      value: "sha-58024f227c6ddf84cef56142984efacedddb6c31"
+      value: "sha-37a54e36e479addc993e386928d234b4f7fa5523"
     - name: USAGE_ETL_NAMESPACE
       value: "airflow"
     - name: USAGE_ETL_ENV_SECRET
@@ -18,7 +18,7 @@ airflow:
       value: "usage-etl"
   images:
     airflow:
-      tag: "airflow-sha-58024f227c6ddf84cef56142984efacedddb6c31"
+      tag: "airflow-sha-37a54e36e479addc993e386928d234b4f7fa5523"
   nodeSelector:
     workload: batch
   dags:

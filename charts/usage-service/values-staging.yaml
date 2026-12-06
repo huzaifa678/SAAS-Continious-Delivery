@@ -2,7 +2,7 @@
 replicas: 2
 image:
   repository: "533267178572.dkr.ecr.us-east-1.amazonaws.com/usage-service"
-  tag: "api-sha-58024f227c6ddf84cef56142984efacedddb6c31"
+  tag: "api-sha-37a54e36e479addc993e386928d234b4f7fa5523"
 istio:
   enabled: true
   revision: ""
