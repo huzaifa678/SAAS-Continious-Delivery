@@ -2,7 +2,7 @@
 replicas: 2
 image:
   repository: "533267178572.dkr.ecr.us-east-1.amazonaws.com/auth-service"
-  tag: "sha-1669f16720fe671021119b413af97d754d6a7758"
+  tag: "sha-8657411ff46d53e55749f6cfd3910b4104452758"
 istio:
   enabled: true
   revision: ""
