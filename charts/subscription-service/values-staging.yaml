@@ -2,7 +2,7 @@
 replicas: 2
 image:
   repository: "533267178572.dkr.ecr.us-east-1.amazonaws.com/subscription-service"
-  tag: "sha-6b9141080ac2bcb86cb5021b9c49859bd3365928"
+  tag: "sha-5b447b9d8b7a6a23e87f545dcf58946958d87f8e"
 istio:
   enabled: true
   revision: ""
