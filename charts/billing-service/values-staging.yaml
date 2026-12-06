@@ -2,7 +2,7 @@
 replicas: 2
 image:
   repository: "533267178572.dkr.ecr.us-east-1.amazonaws.com/billing-service"
-  tag: "sha-b2c54ccb2ed7e588a9f6095ecf7fafd0793c4f78"
+  tag: "sha-a25f1cb5667e623023218aab39b121102f766a4f"
 istio:
   enabled: true
   revision: ""
