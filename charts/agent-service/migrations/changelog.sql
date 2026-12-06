@@ -134,6 +134,7 @@ CREATE TABLE IF NOT EXISTS conversation_event_store (
 CREATE INDEX IF NOT EXISTS conversation_event_store_unpublished_idx
     ON conversation_event_store (global_seq)
     WHERE published = false;
+--rollback DROP INDEX IF EXISTS conversation_event_store_unpublished_idx;
 
 -- changeset agent-service:010-create-conversation-snapshot
 -- One materialised aggregate state per conversation at a known version. Loading the snapshot
@@ -167,3 +168,4 @@ CREATE TABLE IF NOT EXISTS idempotency_keys (
 -- Backs reclaiming expired IN_PROGRESS reservations (and a future TTL cleanup job).
 CREATE INDEX IF NOT EXISTS idempotency_keys_expires_at_idx
     ON idempotency_keys (expires_at);
+--rollback DROP INDEX IF EXISTS idempotency_keys_expires_at_idx;

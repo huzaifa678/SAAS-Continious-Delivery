@@ -61,6 +61,7 @@ CREATE TABLE IF NOT EXISTS billing_event_store (
 CREATE INDEX IF NOT EXISTS billing_event_store_unpublished_idx
     ON billing_event_store (global_seq)
     WHERE published = false;
+--rollback DROP INDEX IF EXISTS billing_event_store_unpublished_idx;
 
 -- changeset billing-service:005-create-invoice-snapshot
 -- One materialised Invoice state per invoice at a known version, to bound replay cost. Derived
@@ -93,6 +94,7 @@ CREATE TABLE IF NOT EXISTS idempotency_keys (
 -- Backs reclaiming expired IN_PROGRESS reservations (and a future TTL cleanup job).
 CREATE INDEX IF NOT EXISTS idempotency_keys_expires_at_idx
     ON idempotency_keys (expires_at);
+--rollback DROP INDEX IF EXISTS idempotency_keys_expires_at_idx;
 
 -- changeset billing-service:008-create-webhook-endpoints
 -- Per-customer webhook registry: where billing POSTs invoice events, which events each endpoint is
@@ -116,6 +118,7 @@ CREATE TABLE IF NOT EXISTS webhook_endpoints (
 -- endpoints to notify for an event.
 CREATE INDEX IF NOT EXISTS webhook_endpoints_customer_id_idx
     ON webhook_endpoints (customer_id);
+--rollback DROP INDEX IF EXISTS webhook_endpoints_customer_id_idx;
 
 -- changeset billing-service:010-create-webhook-deliveries
 -- Outbound webhook delivery queue. One row per (invoice event, subscribed endpoint): the signed JSON
@@ -150,3 +153,4 @@ CREATE TABLE IF NOT EXISTS webhook_deliveries (
 CREATE INDEX IF NOT EXISTS webhook_deliveries_due_idx
     ON webhook_deliveries (next_attempt_at)
     WHERE status = 'PENDING';
+--rollback DROP INDEX IF EXISTS webhook_deliveries_due_idx;
