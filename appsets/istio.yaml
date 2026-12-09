@@ -20,12 +20,12 @@ spec:
     spec:
       project: default
       sources:
-        - repoURL: https://istio-release.storage.googleapis.com/charts
+        - repoURL: https://blob.istio.io/istio-release/charts
           chart: base
           targetRevision: 1.30.4
           helm:
             releaseName: istio-base
-        - repoURL: https://istio-release.storage.googleapis.com/charts
+        - repoURL: https://blob.istio.io/istio-release/charts
           chart: istiod
           targetRevision: 1.30.4
           helm:
