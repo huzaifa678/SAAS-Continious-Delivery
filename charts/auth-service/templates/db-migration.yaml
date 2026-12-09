@@ -90,7 +90,11 @@ spec:
             runAsUser: 10001
             runAsGroup: 10001
             allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
+            # Prisma's schema engine writes/verifies its binary under
+            # node_modules/@prisma/engines at runtime, which a read-only root filesystem
+            # blocks ("Can't write to …/@prisma/engines"). This is a short-lived migrate
+            # Job, so allow writes; the other hardening (non-root, drop ALL, seccomp) stays.
+            readOnlyRootFilesystem: false
             capabilities:
               drop:
                 - ALL
