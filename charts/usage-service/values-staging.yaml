@@ -49,6 +49,10 @@ database:
   extensions:
     - uuid-ossp
     - pgcrypto
+    # usage connects as the NOSUPERUSER role usage_app, which cannot CREATE EXTENSION.
+    # Provision pgvector here so Crossplane/provider-sql creates it as the RDS master
+    # user; the Alembic migration's `CREATE EXTENSION IF NOT EXISTS vector` then no-ops.
+    - vector
   migrations:
     enabled: true
 externalSecret:

@@ -49,6 +49,11 @@ spec:
       serviceAccountName: {{ (.Values.serviceAccount | default dict).name | default $svc }}
       securityContext:
         runAsNonRoot: true
+        # The service image's USER is the name "appuser" (non-numeric), so kubelet can't
+        # verify non-root without an explicit numeric UID. Node runs fine as any UID
+        # (app files are world-readable; writes go to /tmp).
+        runAsUser: 10001
+        runAsGroup: 10001
         seccompProfile:
           type: RuntimeDefault
       containers:
@@ -82,6 +87,8 @@ spec:
               memory: 256Mi
           securityContext:
             runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities:
