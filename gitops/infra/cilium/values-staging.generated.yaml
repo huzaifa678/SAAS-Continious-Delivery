@@ -10,4 +10,4 @@
 # only content is the `cilium` subchart — Helm passes values down only when they
 # are keyed by the subchart name; a top-level key here is silently ignored.
 cilium:
-  k8sServiceHost: DE7BBD181F94CD987BEFC38D7F215344.gr7.us-east-1.eks.amazonaws.com
+  k8sServiceHost: CB78E26E53590AA922995FF5AF53FF58.gr7.us-east-1.eks.amazonaws.com
