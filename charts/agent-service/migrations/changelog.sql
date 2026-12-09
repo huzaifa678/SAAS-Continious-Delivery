@@ -93,7 +93,10 @@ CREATE TABLE IF NOT EXISTS feedback (
 ALTER TABLE agent_executions
     ADD COLUMN IF NOT EXISTS retrieval_confidence double precision;
 
--- changeset agent-service:007-hybrid-search-fts-index runAlways:true
+-- changeset agent-service:007-hybrid-search-fts-index runAlways:true splitStatements:false
+-- splitStatements:false: this is a single PL/pgSQL DO block whose body contains semicolons
+-- (and $$ dollar quoting); without it Liquibase splits on ';' and breaks the block
+-- ("Unterminated dollar quote"). Send the whole block to Postgres as one statement.
 -- Full-text GIN index backing hybrid RAG sparse retrieval. The conversation_embeddings
 -- table is created by langchain4j at app runtime, so this is guarded on its existence and
 -- runs on every sync until the table appears (then it is a cheap no-op via IF NOT EXISTS).
