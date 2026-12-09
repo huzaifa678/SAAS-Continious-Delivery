@@ -70,7 +70,8 @@ func (f *Function) RunFunction(_ context.Context, req *fnv1.RunFunctionRequest) 
 	role.SetAPIVersion(sqlAPIVersion)
 	role.SetKind("Role")
 	prole := fieldpath.Pave(role.Object)
-	must(prole.SetString("metadata.name", owner))
+	must(prole.SetString("metadata.name", k8sName(owner)))
+	must(prole.SetString("metadata.annotations[crossplane.io/external-name]", owner))
 	must(prole.SetValue("spec.forProvider.privileges.login", true))
 	must(prole.SetValue("spec.forProvider.privileges.createDb", false))
 	must(prole.SetValue("spec.forProvider.privileges.createRole", false))
@@ -83,7 +84,8 @@ func (f *Function) RunFunction(_ context.Context, req *fnv1.RunFunctionRequest) 
 	db.SetAPIVersion(sqlAPIVersion)
 	db.SetKind("Database")
 	pdb := fieldpath.Pave(db.Object)
-	must(pdb.SetString("metadata.name", databaseName))
+	must(pdb.SetString("metadata.name", k8sName(databaseName)))
+	must(pdb.SetString("metadata.annotations[crossplane.io/external-name]", databaseName))
 	must(pdb.SetString("spec.forProvider.owner", owner))
 	must(pdb.SetString("spec.providerConfigRef.name", providerConfig))
 	desired[resource.Name("database")] = &resource.DesiredComposed{Resource: db}
@@ -92,7 +94,7 @@ func (f *Function) RunFunction(_ context.Context, req *fnv1.RunFunctionRequest) 
 	grant.SetAPIVersion(sqlAPIVersion)
 	grant.SetKind("Grant")
 	pgrant := fieldpath.Pave(grant.Object)
-	must(pgrant.SetString("metadata.name", fmt.Sprintf("%s-owner-grant", databaseName)))
+	must(pgrant.SetString("metadata.name", fmt.Sprintf("%s-owner-grant", k8sName(databaseName))))
 	must(pgrant.SetValue("spec.forProvider.privileges", []any{"ALL"}))
 	must(pgrant.SetString("spec.forProvider.role", owner))
 	must(pgrant.SetString("spec.forProvider.database", databaseName))
@@ -105,7 +107,7 @@ func (f *Function) RunFunction(_ context.Context, req *fnv1.RunFunctionRequest) 
 		e.SetAPIVersion(sqlAPIVersion)
 		e.SetKind("Extension")
 		pe := fieldpath.Pave(e.Object)
-		must(pe.SetString("metadata.name", fmt.Sprintf("%s-%s", databaseName, ext)))
+		must(pe.SetString("metadata.name", fmt.Sprintf("%s-%s", k8sName(databaseName), k8sName(ext))))
 		must(pe.SetString("spec.forProvider.extension", ext))
 		must(pe.SetString("spec.forProvider.database", databaseName))
 		must(pe.SetString("spec.providerConfigRef.name", providerConfig))
@@ -188,6 +190,16 @@ func getStringSlice(p *fieldpath.Paved, path string) []string {
 		}
 	}
 	return out
+}
+
+// k8sName converts a Postgres identifier (which may contain underscores, e.g.
+// "billing_app" / "billing_db") into a valid RFC 1123 Kubernetes object name —
+// underscores are illegal in metadata.name, so composing a Role/Database/Grant named
+// directly after owner/databaseName fails to apply. The real Postgres identifier is
+// preserved via the crossplane.io/external-name annotation, so provider-sql still
+// creates the role/database with its underscored name.
+func k8sName(s string) string {
+	return strings.ReplaceAll(s, "_", "-")
 }
 
 func must(err error) {

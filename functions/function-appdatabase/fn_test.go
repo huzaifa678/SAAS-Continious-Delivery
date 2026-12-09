@@ -55,9 +55,15 @@ func TestRunFunction_ComposesRoleDatabaseGrant(t *testing.T) {
 		}
 	}
 
-	// Role: named after the owner, wired to ProviderConfig rds-billing.
-	if got := res["role"].GetResource().GetFields()["metadata"].GetStructValue().GetFields()["name"].GetStringValue(); got != "billing_app" {
-		t.Errorf("role metadata.name = %q, want billing_app", got)
+	// Role: the K8s object name is the RFC1123-sanitized owner (underscores -> hyphens,
+	// since "billing_app" is an invalid metadata.name), while the real Postgres role name
+	// is preserved on the crossplane.io/external-name annotation. Wired to rds-billing.
+	roleMeta := res["role"].GetResource().GetFields()["metadata"].GetStructValue().GetFields()
+	if got := roleMeta["name"].GetStringValue(); got != "billing-app" {
+		t.Errorf("role metadata.name = %q, want billing-app", got)
+	}
+	if got := roleMeta["annotations"].GetStructValue().GetFields()["crossplane.io/external-name"].GetStringValue(); got != "billing_app" {
+		t.Errorf("role external-name annotation = %q, want billing_app", got)
 	}
 	if got := providerConfigName(res["role"]); got != "rds-billing" {
 		t.Errorf("role providerConfigRef.name = %q, want rds-billing", got)
