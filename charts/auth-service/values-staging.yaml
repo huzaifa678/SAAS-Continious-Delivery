@@ -3,6 +3,15 @@ replicas: 2
 image:
   repository: "533267178572.dkr.ecr.us-east-1.amazonaws.com/auth-service"
   tag: "sha-8657411ff46d53e55749f6cfd3910b4104452758"
+env:
+# OpenTelemetry export targets. tracing.js uses the @opentelemetry OTLP/HTTP exporters,
+# which take the FULL per-signal URL; the dev defaults (localhost:43180/v1/*) have no
+# collector in-pod. OTEL_EXPORTER_OTLP_ENDPOINT is the traces URL, *_LOGS_ENDPOINT the
+# logs URL. Point both at the in-cluster collector (monitoring/otel-collector, 4318).
+  - name: OTEL_EXPORTER_OTLP_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/traces"
+  - name: OTEL_EXPORTER_OTLP_LOGS_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/logs"
 istio:
   enabled: true
   revision: ""

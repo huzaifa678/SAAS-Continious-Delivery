@@ -2,3 +2,6 @@ nginx-gateway-fabric:
   nginxGateway:
     gwAPIExperimentalFeatures:
       enable: false
+  nginx:
+    service:
+      type: ClusterIP

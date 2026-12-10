@@ -3,6 +3,13 @@ replicas: 2
 image:
   repository: "533267178572.dkr.ecr.us-east-1.amazonaws.com/usage-service"
   tag: "api-sha-37a54e36e479addc993e386928d234b4f7fa5523"
+# OpenTelemetry export target. usage_common/observability/tracing.py reads
+# OTEL_EXPORTER_OTLP_ENDPOINT as a BASE URL and appends /v1/{traces,metrics,logs}
+# itself, so this is the collector base (scheme + host:port, NO path) — unlike the
+# Node services. Dev default is http://localhost:43180 (no collector in-pod).
+env:
+  - name: OTEL_EXPORTER_OTLP_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318"
 istio:
   enabled: true
   revision: ""

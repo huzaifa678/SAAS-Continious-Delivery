@@ -64,6 +64,11 @@ apiGateway:
   env: prod
   # keycloakx client-facing Service is keycloak-http on port 80 (was Bitnami keycloak:8080).
   keycloakJWKSURL: "http://keycloak-http.keycloak.svc.cluster.local:80/realms/saas/protocol/openid-connect/certs"
+  # OTLP collector for tracing.go. The Go exporters use otlptracehttp/otlploghttp
+  # WithEndpoint(host:port)+WithInsecure, so this is host:port with NO scheme and NO
+  # /v1 path (unlike the Spring/Node services). Dev default is localhost:43180 (no
+  # in-pod collector); in-cluster it's the shared collector in the monitoring namespace.
+  otelEndpoint: "otel-collector.monitoring.svc.cluster.local:4318"
   livenessProbe:
     path: /healthz/live
     initialDelaySeconds: 10

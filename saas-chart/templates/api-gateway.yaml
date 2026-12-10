@@ -57,6 +57,10 @@ spec:
         # default is "prod" (values.yaml); values-dev.yaml overrides to "dev".
         - name: GATEWAY_APP_ENV
           value: {{ $.Values.apiGateway.env | default "prod" | quote }}
+        # tracing.go reads OTEL_EXPORTER_OTLP_ENDPOINT directly (os.Getenv, not the
+        # GATEWAY_ viper prefix). host:port form — see the values.yaml comment.
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: {{ $.Values.apiGateway.otelEndpoint | quote }}
         livenessProbe:
           httpGet:
             path: {{ $.Values.apiGateway.livenessProbe.path }}

@@ -3,6 +3,20 @@ replicas: 2
 image:
   repository: "533267178572.dkr.ecr.us-east-1.amazonaws.com/billing-service"
   tag: "sha-a25f1cb5667e623023218aab39b121102f766a4f"
+# OpenTelemetry export targets. application.properties ships the local-dev default
+# (http://localhost:43180/v1/*), which has nothing listening in the pod — there is no
+# collector sidecar. The OTLP metrics push then hangs and OtlpMeterRegistry.close()
+# is interrupted on shutdown (java.lang.InterruptedException in
+# waitForInProgressScheduledPublish). Point all three signals at the in-cluster
+# collector (monitoring/otel-collector, OTLP/HTTP on 4318). Spring relaxed binding lets
+# these env vars override the baked-in properties without an image rebuild.
+env:
+  - name: MANAGEMENT_OTLP_METRICS_EXPORT_URL
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/metrics"
+  - name: MANAGEMENT_OPENTELEMETRY_LOGGING_EXPORT_OTLP_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/logs"
+  - name: MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/traces"
 istio:
   enabled: true
   revision: ""
