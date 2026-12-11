@@ -12,6 +12,9 @@ metadata:
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
 spec:
   backoffLimit: 3
+  # Bound the hook so a hang becomes a clean Failed (which Argo retries) instead of a
+  # Running op that never terminates and wedges selfHeal.
+  activeDeadlineSeconds: 300
   ttlSecondsAfterFinished: 3600
   template:
     spec:
