@@ -51,6 +51,14 @@ spec:
             readOnlyRootFilesystem: true
             capabilities:
               drop: ["ALL"]
+          volumeMounts:
+            # Vert.x (Quarkus) creates /tmp/vertx-cache at startup; with a
+            # read-only root filesystem it needs a writable emptyDir for /tmp.
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
 ---
 apiVersion: v1
 kind: Service
