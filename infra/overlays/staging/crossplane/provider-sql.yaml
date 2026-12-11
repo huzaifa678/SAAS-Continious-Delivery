@@ -41,11 +41,7 @@ spec:
           postgresql://{{ .username }}:{{ .password }}@{{ .endpoint }}/{{ .db_name }}?sslmode=require
         username: "{{ .username }}"
         password: "{{ .password }}"
-        # The SM secret's `endpoint` is `host:port`; provider-sql treats this key as the
-        # bare HOST and appends its own port, so a host:port here becomes
-        # `host:5432` -> "no such host". Split it: host-only endpoint + separate port.
-        endpoint: '{{ (splitList ":" .endpoint) | first }}'
-        port: '{{ (splitList ":" .endpoint) | last }}'
+        endpoint: "{{ .endpoint }}"
         db_name: "{{ .db_name }}"
   data:
     - { secretKey: username, remoteRef: { key: saas-agent-db-secret, property: username } }
@@ -91,11 +87,7 @@ spec:
           postgresql://{{ .username }}:{{ .password }}@{{ .endpoint }}/{{ .db_name }}?sslmode=require
         username: "{{ .username }}"
         password: "{{ .password }}"
-        # The SM secret's `endpoint` is `host:port`; provider-sql treats this key as the
-        # bare HOST and appends its own port, so a host:port here becomes
-        # `host:5432` -> "no such host". Split it: host-only endpoint + separate port.
-        endpoint: '{{ (splitList ":" .endpoint) | first }}'
-        port: '{{ (splitList ":" .endpoint) | last }}'
+        endpoint: "{{ .endpoint }}"
         db_name: "{{ .db_name }}"
   data:
     - { secretKey: username, remoteRef: { key: saas-airflow-db-secret, property: username } }
@@ -141,11 +133,7 @@ spec:
           postgresql://{{ .username }}:{{ .password }}@{{ .endpoint }}/{{ .db_name }}?sslmode=require
         username: "{{ .username }}"
         password: "{{ .password }}"
-        # The SM secret's `endpoint` is `host:port`; provider-sql treats this key as the
-        # bare HOST and appends its own port, so a host:port here becomes
-        # `host:5432` -> "no such host". Split it: host-only endpoint + separate port.
-        endpoint: '{{ (splitList ":" .endpoint) | first }}'
-        port: '{{ (splitList ":" .endpoint) | last }}'
+        endpoint: "{{ .endpoint }}"
         db_name: "{{ .db_name }}"
   data:
     - { secretKey: username, remoteRef: { key: saas-auth-db-secret, property: username } }
@@ -191,11 +179,7 @@ spec:
           postgresql://{{ .username }}:{{ .password }}@{{ .endpoint }}/{{ .db_name }}?sslmode=require
         username: "{{ .username }}"
         password: "{{ .password }}"
-        # The SM secret's `endpoint` is `host:port`; provider-sql treats this key as the
-        # bare HOST and appends its own port, so a host:port here becomes
-        # `host:5432` -> "no such host". Split it: host-only endpoint + separate port.
-        endpoint: '{{ (splitList ":" .endpoint) | first }}'
-        port: '{{ (splitList ":" .endpoint) | last }}'
+        endpoint: "{{ .endpoint }}"
         db_name: "{{ .db_name }}"
   data:
     - { secretKey: username, remoteRef: { key: saas-backstage-db-secret, property: username } }
@@ -241,11 +225,7 @@ spec:
           postgresql://{{ .username }}:{{ .password }}@{{ .endpoint }}/{{ .db_name }}?sslmode=require
         username: "{{ .username }}"
         password: "{{ .password }}"
-        # The SM secret's `endpoint` is `host:port`; provider-sql treats this key as the
-        # bare HOST and appends its own port, so a host:port here becomes
-        # `host:5432` -> "no such host". Split it: host-only endpoint + separate port.
-        endpoint: '{{ (splitList ":" .endpoint) | first }}'
-        port: '{{ (splitList ":" .endpoint) | last }}'
+        endpoint: "{{ .endpoint }}"
         db_name: "{{ .db_name }}"
   data:
     - { secretKey: username, remoteRef: { key: saas-billing-db-secret, property: username } }
@@ -291,11 +271,7 @@ spec:
           postgresql://{{ .username }}:{{ .password }}@{{ .endpoint }}/{{ .db_name }}?sslmode=require
         username: "{{ .username }}"
         password: "{{ .password }}"
-        # The SM secret's `endpoint` is `host:port`; provider-sql treats this key as the
-        # bare HOST and appends its own port, so a host:port here becomes
-        # `host:5432` -> "no such host". Split it: host-only endpoint + separate port.
-        endpoint: '{{ (splitList ":" .endpoint) | first }}'
-        port: '{{ (splitList ":" .endpoint) | last }}'
+        endpoint: "{{ .endpoint }}"
         db_name: "{{ .db_name }}"
   data:
     - { secretKey: username, remoteRef: { key: keycloak-db-secret, property: username } }
@@ -341,11 +317,7 @@ spec:
           postgresql://{{ .username }}:{{ .password }}@{{ .endpoint }}/{{ .db_name }}?sslmode=require
         username: "{{ .username }}"
         password: "{{ .password }}"
-        # The SM secret's `endpoint` is `host:port`; provider-sql treats this key as the
-        # bare HOST and appends its own port, so a host:port here becomes
-        # `host:5432` -> "no such host". Split it: host-only endpoint + separate port.
-        endpoint: '{{ (splitList ":" .endpoint) | first }}'
-        port: '{{ (splitList ":" .endpoint) | last }}'
+        endpoint: "{{ .endpoint }}"
         db_name: "{{ .db_name }}"
   data:
     - { secretKey: username, remoteRef: { key: saas-subscription-db-secret, property: username } }
@@ -391,11 +363,7 @@ spec:
           postgresql://{{ .username }}:{{ .password }}@{{ .endpoint }}/{{ .db_name }}?sslmode=require
         username: "{{ .username }}"
         password: "{{ .password }}"
-        # The SM secret's `endpoint` is `host:port`; provider-sql treats this key as the
-        # bare HOST and appends its own port, so a host:port here becomes
-        # `host:5432` -> "no such host". Split it: host-only endpoint + separate port.
-        endpoint: '{{ (splitList ":" .endpoint) | first }}'
-        port: '{{ (splitList ":" .endpoint) | last }}'
+        endpoint: "{{ .endpoint }}"
         db_name: "{{ .db_name }}"
   data:
     - { secretKey: username, remoteRef: { key: saas-usage-db-secret, property: username } }
