@@ -117,6 +117,16 @@ spec:
               {{- range ($ce.dnsMatchPatterns | default (list "*.amazonaws.com")) }}
               - matchPattern: {{ . | quote }}
               {{- end }}
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: monitoring
+            app: otel-collector
+      toPorts:
+        - ports:
+            - port: "4318"
+              protocol: TCP
+            - port: "4317"
+              protocol: TCP
     {{- if $ce.rds }}
     - toFQDNs:
         - matchPattern: "*.rds.amazonaws.com"
