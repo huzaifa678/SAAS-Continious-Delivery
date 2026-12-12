@@ -54,8 +54,14 @@ security:
     allowAllEgress: false
   ciliumEgress:
     enabled: true
+    # DNS-visibility: "*.amazonaws.com" is refused for the multi-label RDS host and
+    # breaks resolution; "*" permits resolution only (egress stays restricted to the
+    # rds/kafka/redis toFQDNs and the in-cluster collector).
+    dnsMatchPatterns:
+      - "*"
     rds: true
     kafka: true
+    redis: true
 
 rollout:
   revisionHistoryLimit: 5

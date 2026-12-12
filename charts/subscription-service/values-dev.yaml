@@ -36,3 +36,8 @@ keda:
 env:
   - name: APP_ENV
     value: dev
+  # OTLP telemetry → in-cluster collector (monitoring/otel-collector:4318).
+  - name: OTEL_EXPORTER_OTLP_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/traces"
+  - name: OTEL_EXPORTER_OTLP_LOGS_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/logs"

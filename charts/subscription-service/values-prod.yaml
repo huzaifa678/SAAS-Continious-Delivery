@@ -5,6 +5,12 @@ image:
   repository: ""
   tag: "prod"
 
+env:
+  - name: OTEL_EXPORTER_OTLP_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/traces"
+  - name: OTEL_EXPORTER_OTLP_LOGS_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/logs"
+
 istio:
   enabled: true
   revision: ""

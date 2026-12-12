@@ -5,6 +5,14 @@ image:
   repository: ""
   tag: "dev"
 
+env:
+  - name: MANAGEMENT_OTLP_METRICS_EXPORT_URL
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/metrics"
+  - name: MANAGEMENT_OPENTELEMETRY_LOGGING_EXPORT_OTLP_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/logs"
+  - name: MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/traces"
+
 istio:
   enabled: false
 

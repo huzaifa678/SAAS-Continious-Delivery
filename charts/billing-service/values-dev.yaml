@@ -36,6 +36,12 @@ keda:
 env:
   - name: SPRINGDOC_ENABLED
     value: "true"
+  - name: MANAGEMENT_OTLP_METRICS_EXPORT_URL
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/metrics"
+  - name: MANAGEMENT_OPENTELEMETRY_LOGGING_EXPORT_OTLP_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/logs"
+  - name: MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/traces"
 
 # Provision the DB and run Liquibase migrations (PreSync hook) in dev.
 database:

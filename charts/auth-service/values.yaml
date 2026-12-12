@@ -50,8 +50,14 @@ security:
     allowAllEgress: false
   ciliumEgress:
     enabled: true
+    # DNS-visibility: "*.amazonaws.com" is refused for the multi-label RDS host and
+    # breaks resolution; "*" permits resolution only (egress stays restricted to the
+    # rds/kafka/redis toFQDNs and the in-cluster collector).
+    dnsMatchPatterns:
+      - "*"
     rds: true     # auth-service is a Postgres (Prisma) app — allow egress to RDS:5432
     kafka: true
+    redis: true
 
 externalSecret:
   enabled: true

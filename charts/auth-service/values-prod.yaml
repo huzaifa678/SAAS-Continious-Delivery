@@ -5,6 +5,15 @@ image:
   repository: ""
   tag: "prod"
 
+# OTLP telemetry → in-cluster collector (monitoring/otel-collector:4318). Prod runs its
+# own collector (live/prod/40-observability); without this the chart default
+# (localhost:43180) has nothing listening and the OTLP exporter fails.
+env:
+  - name: OTEL_EXPORTER_OTLP_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/traces"
+  - name: OTEL_EXPORTER_OTLP_LOGS_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4318/v1/logs"
+
 istio:
   enabled: true
   revision: ""
