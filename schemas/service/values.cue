@@ -35,6 +35,25 @@ package service
 	env?: [...#EnvVar]
 
 	externalSecret?: #ExternalSecret
+
+	// Pod lifecycle / graceful-shutdown tuning. preStopSleepSeconds covers endpoint
+	// de-registration before SIGTERM; terminationGracePeriodSeconds bounds total drain.
+	lifecycle?: #Lifecycle
+
+	// PodDisruptionBudget guarding voluntary disruptions (node drains, autoscaler
+	// scale-down), separate from rollout surge.
+	pdb?: #Pdb
+}
+
+#Lifecycle: {
+	preStopSleepSeconds?:           int & >=0
+	terminationGracePeriodSeconds?: int & >0
+}
+
+#Pdb: {
+	enabled?:        bool
+	minAvailable?:   int | string
+	maxUnavailable?: int | string
 }
 
 #EnvVar: {
