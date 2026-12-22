@@ -2,6 +2,9 @@
 # vpcId is omitted so the controller auto-discovers it from instance metadata.
 aws-load-balancer-controller:
   region: us-east-1
+  # Let cert-manager own the webhook serving cert + caBundle injection instead of
+  # the chart's helm-generated self-signed certs.
+  enableCertManager: true
   serviceAccount:
     create: true
     name: aws-load-balancer-controller
