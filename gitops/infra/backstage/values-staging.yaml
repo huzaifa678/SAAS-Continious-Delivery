@@ -10,3 +10,8 @@ gateway:
 nodePorts:
   http: 30104
   https: 30105
+
+# Mint KEYCLOAK_CLIENT_SECRET + ARGOCD_AUTH_TOKEN in-cluster instead of seeding them by 
+# hand. The OIDC auth provider requires
+secretGeneration:
+  enabled: true
