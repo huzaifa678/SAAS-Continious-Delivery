@@ -120,6 +120,17 @@ keda:
       metadata:
         value: "70"
 
+# Crossplane-managed Redis ACL user on the shared saas-redis cluster (shared mode).
+# Enabled per-env in values-<env>.yaml. The AppCache claim (templates/appcache.yaml)
+# mints a prefix-scoped ACL user, joins it to saas-redis, and writes billing-service-cache
+# (host/port/username/prefix). The pod reads `username` into SPRING_DATA_REDIS_USERNAME;
+# host/port/SSL still come from the saas/billing-service secret (same shared cluster).
+cache:
+  enabled: false
+  mode: shared
+  keyPrefix: billing
+  userGroupId: saas-redis
+
 # Crossplane-managed Postgres + Liquibase migrations. Enabled per-env in values-<env>.yaml
 # (the rds-billing ProviderConfig already exists).
 database:

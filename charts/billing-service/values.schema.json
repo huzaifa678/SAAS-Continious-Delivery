@@ -27,6 +27,32 @@
       },
       "additionalProperties": false
     },
+    "Cache": {
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "shared",
+            "dedicated"
+          ]
+        },
+        "keyPrefix": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9:_-]{0,48}$"
+        },
+        "userGroupId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
     "Database": {
       "type": "object",
       "required": [
@@ -711,6 +737,9 @@
         },
         "security": {
           "$ref": "#/$defs/Security"
+        },
+        "cache": {
+          "$ref": "#/$defs/Cache"
         },
         "database": {
           "$ref": "#/$defs/Database"

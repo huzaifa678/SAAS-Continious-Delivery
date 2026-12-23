@@ -1,0 +1,25 @@
+---
+{{- if .Values.cache.enabled }}
+{{- $svc := "billing-service" }}
+# Crossplane-managed Redis access on the shared ElastiCache cluster.
+apiVersion: platform.saas.example/v1alpha1
+kind: AppCache
+metadata:
+  name: {{ $svc }}
+  labels:
+    app: {{ $svc }}
+  annotations:
+    # Same wave as the AppDatabase claim (-10): provision the ACL user + Secret before
+    # the Rollout (wave 0) so the pod's SPRING_DATA_REDIS_USERNAME ref resolves.
+    argocd.argoproj.io/sync-wave: "-10"
+spec:
+  parameters:
+    serviceName: {{ $svc | quote }}
+    mode:        {{ .Values.cache.mode | default "shared" | quote }}
+    keyPrefix:   {{ .Values.cache.keyPrefix | default "billing" | quote }}
+    userGroupId: {{ .Values.cache.userGroupId | default "saas-redis" | quote }}
+  # host, port, username, prefix (XRD connectionSecretKeys). No password: the shared ACL
+  # user is no-password, authenticated over TLS. Consumed by the service Pod.
+  writeConnectionSecretToRef:
+    name: {{ $svc }}-cache
+{{- end }}

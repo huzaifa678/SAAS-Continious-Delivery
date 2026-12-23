@@ -32,11 +32,23 @@ spec:
       - name: {{ $svc }}
         image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
         imagePullPolicy: Always
-        {{- with .Values.env }}
+        {{- if or .Values.env .Values.cache.enabled }}
         env:
-        {{- range . }}
+        {{- range .Values.env }}
         - name: {{ .name }}
           value: {{ .value | quote }}
+        {{- end }}
+        {{- if .Values.cache.enabled }}
+        # Redis ACL username from the AppCache connection Secret (billing-service-cache).
+        # The shared cluster's default user is disabled (off -@all) under RBAC, so the app
+        # must authenticate as this per-service user. host/port/SSL come from the
+        # saas/billing-service secret above (same shared cluster); no password (no-password
+        # ACL user over TLS).
+        - name: SPRING_DATA_REDIS_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: billing-service-cache
+              key: username
         {{- end }}
         {{- end }}
         {{- if .Values.externalSecret.enabled }}
