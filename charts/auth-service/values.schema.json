@@ -2,6 +2,39 @@
   "$schema": "https://json-schema.org/draft-07/schema",
   "title": "auth-service values",
   "$defs": {
+    "Cache": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "mode",
+        "keyPrefix",
+        "userGroupId"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "shared"
+          ]
+        },
+        "keyPrefix": {
+          "type": "string",
+          "enum": [
+            "billing"
+          ]
+        },
+        "userGroupId": {
+          "type": "string",
+          "enum": [
+            "saas-redis"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "CircuitBreaking": {
       "type": "object",
       "properties": {
@@ -714,6 +747,9 @@
         },
         "database": {
           "$ref": "#/$defs/Database"
+        },
+        "cache": {
+          "$ref": "#/$defs/Cache"
         },
         "env": {
           "description": "Optional plain env vars injected into the container. Used e.g. to enable\nOpenAPI/Swagger or GraphQL introspection in dev only (APP_ENV / SPRINGDOC_ENABLED).",

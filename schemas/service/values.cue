@@ -30,6 +30,8 @@ package service
 	// Only services that own data need this block (e.g. usage-service).
 	database?: #Database
 
+	cache?: #Cache
+
 	// Optional plain env vars injected into the container. Used e.g. to enable
 	// OpenAPI/Swagger or GraphQL introspection in dev only (APP_ENV / SPRINGDOC_ENABLED).
 	env?: [...#EnvVar]
@@ -59,6 +61,13 @@ package service
 #EnvVar: {
 	name!:  string & =~"^[A-Z_][A-Z0-9_]*$"
 	value!: string
+}
+
+#Cache: {
+	enabled!: bool
+	mode!: "shared"
+	keyPrefix!: "billing" & =~"^[a-z][a-z0-9-]{0,31}$"
+	userGroupId!: "saas-redis" & =~"^[a-z][a-z0-9-]{0,62}$"
 }
 
 #Database: {
