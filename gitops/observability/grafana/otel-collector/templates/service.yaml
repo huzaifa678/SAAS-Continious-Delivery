@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: otel-collector
+  name: otel-collector-grafana
   labels:
-    app: otel-collector
+    app: otel-collector-grafana
 spec:
   selector:
-    app: otel-collector
+    app: otel-collector-grafana
   ports:
     - name: otlp-grpc
       port: 4317

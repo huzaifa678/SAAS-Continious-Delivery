@@ -1,18 +1,18 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: otel-collector
+  name: otel-collector-grafana
   labels:
-    app: otel-collector
+    app: otel-collector-grafana
 spec:
   replicas: {{ .Values.replicas }}
   selector:
     matchLabels:
-      app: otel-collector
+      app: otel-collector-grafana
   template:
     metadata:
       labels:
-        app: otel-collector
+        app: otel-collector-grafana
       annotations:
         # Roll the pods when the rendered endpoints change.
         checksum/config: {{ printf "%s|%s|%s" .Values.region .Values.prometheusEndpoint .Values.opensearchEndpoint | sha256sum }}
@@ -35,4 +35,4 @@ spec:
       volumes:
         - name: config
           configMap:
-            name: otel-collector-config
+            name: otel-collector-grafana-config
