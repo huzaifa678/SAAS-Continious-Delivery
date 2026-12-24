@@ -75,6 +75,10 @@ database:
   enabled: true
   migrations:
     enabled: true
+# Provision the Redis ACL user + billing-service-cache connection Secret on the shared
+# ElastiCache cluster (AppCache claim).
+cache:
+  enabled: true
 security:
   ciliumEgress:
     # Cilium toFQDNs needs the DNS-visibility rule to ALLOW resolving the endpoint
