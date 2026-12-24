@@ -72,6 +72,16 @@ airflow:
   # runs `airflow db migrate` on deploy (handles the 2.x -> 3.x schema upgrade).
   migrateDatabaseJob:
     enabled: true
+    # Run the migration as a normal sync-phase resource, NOT a Helm post-upgrade hook.
+    # As a hook ArgoCD defers it to PostSync, which only fires after the scheduler/
+    # api-server pods are Healthy — but those pods block in their wait-for-airflow-
+    # migrations init container until the migration completes. Deadlock: the pods wait
+    # for the job, the job waits for healthy pods, so the job never runs and the init
+    # container times out. As a plain sync resource the job runs alongside the workloads
+    # and the init containers converge on retry. applyCustomEnv:false keeps the Job spec
+    # stable so Argo doesn't see it perpetually OutOfSync.
+    useHelmHooks: false
+    applyCustomEnv: false
 
 # Crossplane AppDatabase claim for airflow's metadata DB (templates/appdatabase.yaml).
 appDatabase:
