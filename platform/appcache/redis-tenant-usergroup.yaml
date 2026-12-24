@@ -55,5 +55,8 @@ spec:
     userIdSelector:
       matchLabels:
         platform.saas.example/redis-tenant-group: saas-redis
+      # Re-resolve on every reconcile.
+      policy:
+        resolve: Always
   providerConfigRef:
     name: aws-elasticache
