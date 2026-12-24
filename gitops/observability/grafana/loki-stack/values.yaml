@@ -1,6 +1,12 @@
 loki-stack:
   loki:
     enabled: true
+    # The shared Grafana (kube-prometheus-stack) already provisions the Prometheus
+    # datasource as isDefault. The loki-stack chart defaults loki.isDefault=true, so
+    # BOTH datasource ConfigMaps claimed default and Grafana refused to start
+    # ("Only one datasource per organization can be marked as default"). Keep
+    # Prometheus as the sole default; Loki is selectable, just not default.
+    isDefault: false
     persistence:
       enabled: true
       size: 10Gi
