@@ -1,0 +1,8 @@
+# Staging runs BOTH the elk and grafana observability stacks, which share the
+# single IAM-bound ServiceAccount monitoring/otel-collector. Let the elk collector
+# own it (its default serviceAccount.create=true) and defer here, so the two
+# Applications stop fighting over the SA (ArgoCD SharedResourceWarning / churn).
+# The grafana collector's Deployment still references serviceAccountName:
+# otel-collector, which the elk collector creates in the same namespace.
+serviceAccount:
+  create: false

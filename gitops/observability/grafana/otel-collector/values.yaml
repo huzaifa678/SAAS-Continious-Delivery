@@ -5,6 +5,13 @@ region: us-east-1
 prometheusEndpoint: ""
 opensearchEndpoint: ""   # unused on the grafana stack
 
+# Shared monitoring/otel-collector ServiceAccount (IAM-bound by infra). true by
+# default so a grafana-only cluster still gets the SA. On clusters that ALSO run
+# the elk stack, override to false per-env (values-<env>.yaml) so the elk
+# collector is the sole owner and ArgoCD does not flag a SharedResourceWarning.
+serviceAccount:
+  create: true
+
 image:
   repository: public.ecr.aws/aws-observability/aws-otel-collector
   tag: v0.43.1

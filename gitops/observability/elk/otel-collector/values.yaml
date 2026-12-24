@@ -5,6 +5,12 @@ region: us-east-1
 prometheusEndpoint: ""
 opensearchEndpoint: ""
 
+# Own the shared monitoring/otel-collector ServiceAccount (IAM-bound by infra).
+# true by default so an elk-only cluster still gets the SA; the grafana collector
+# defers to this app on dual-stack clusters (its values-<env>.yaml sets false).
+serviceAccount:
+  create: true
+
 # The config below uses the `transform` processor and `opensearch` exporter,
 # which ship only in the upstream contrib distro — the ADOT collector
 # (aws-otel-collector) rejects them with "unknown type". Pin the contrib image
