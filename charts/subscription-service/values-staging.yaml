@@ -2,7 +2,7 @@
 replicas: 2
 image:
   repository: "533267178572.dkr.ecr.us-east-1.amazonaws.com/subscription-service"
-  tag: "sha-80364526f4768b1c4e47a9ef8237cd648569f245"
+  tag: "sha-677fbfe5095e8123b045eaaf829612980a60c0a5"
 # OpenTelemetry export targets. tracing.ts uses the @opentelemetry OTLP/HTTP exporters,
 # which take the FULL per-signal URL; the dev defaults (localhost:43180/v1/*) have no
 # collector in-pod. OTEL_EXPORTER_OTLP_ENDPOINT is the traces URL, *_LOGS_ENDPOINT the
