@@ -77,10 +77,17 @@ airflow:
     # api-server pods are Healthy — but those pods block in their wait-for-airflow-
     # migrations init container until the migration completes. Deadlock: the pods wait
     # for the job, the job waits for healthy pods, so the job never runs and the init
-    # container times out. applyCustomEnv:false keeps the Job spec stable so Argo
-    # doesn't see it perpetually OutOfSync.
+    # container times out.
+    #
+    # applyCustomEnv MUST be true: this deployment supplies the metadata DB
+    # connection via `.Values.secret` (AIRFLOW__DATABASE__SQL_ALCHEMY_CONN from the
+    # airflow-db `dsn` key), and that custom env is gated by applyCustomEnv. With it
+    # false the migration Job never receives the connection, silently migrates the
+    # chart's DEFAULT database, and leaves the real airflow-db unmigrated — so the
+    # Job "completes" while every pod's wait-for-airflow-migrations still sees an
+    # empty head and times out.
     useHelmHooks: false
-    applyCustomEnv: false
+    applyCustomEnv: true
     
     jobAnnotations:
       argocd.argoproj.io/sync-wave: "-5"
