@@ -52,7 +52,7 @@ spec:
     region: us-east-1
     # Members are resolved from every User (tenants + adopted default) carrying
     # this label. New AppCache shared claims join simply by existing.
-    userIdsSelector:
+    userIdSelector:
       matchLabels:
         platform.saas.example/redis-tenant-group: saas-redis
   providerConfigRef:
