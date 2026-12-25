@@ -68,6 +68,11 @@ metadata:
     service.beta.kubernetes.io/aws-load-balancer-type: "external"
     service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: "instance"
     service.beta.kubernetes.io/aws-load-balancer-scheme: "internet-facing"
+    # The NLB has one IP per AZ. With cross-zone OFF (AWS default) each AZ IP only
+    # routes to targets in its own AZ, so a client that resolves to an AZ without a
+    # gateway node/pod times out (and the single NGF pod lives in one AZ). ON lets
+    # every AZ IP reach it. Required for reliable external access to this gateway.
+    service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled: "true"
     # Instance targets default to preserving the client IP, so the DATA packet reaches
     # the node with the real client source — not matched by the VPC-scoped NodePort
     # rule in modules/node-security-group, so the UI times out even though health
