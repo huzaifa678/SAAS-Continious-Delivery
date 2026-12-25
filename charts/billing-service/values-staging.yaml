@@ -2,7 +2,7 @@
 replicas: 2
 image:
   repository: "533267178572.dkr.ecr.us-east-1.amazonaws.com/billing-service"
-  tag: "sha-9aa3187c8476f9e3d2d4f1503049c3c565429958"
+  tag: "sha-a848ef7cc48f7353bda86e2cc2c144b98bb859a2"
 # OpenTelemetry export targets. application.properties ships the local-dev default
 # (http://localhost:43180/v1/*), which has nothing listening in the pod — there is no
 # collector sidecar. The OTLP metrics push then hangs and OtlpMeterRegistry.close()
