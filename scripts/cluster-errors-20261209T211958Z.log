@@ -1,0 +1,338 @@
+# Cluster error sweep  Wed Dec  9 21:19:58 UTC 2026
+context: saas
+
+========== ArgoCD applications (sync / health / op / first-condition msg) ==========
+NAME                             SYNC        HEALTH        OP          MSG
+agent-service-staging            Synced      Progressing   Succeeded   <none>
+airflow-staging                  OutOfSync   Degraded      Running     <none>
+api-gateway-staging              Synced      Progressing   Succeeded   <none>
+appsets                          OutOfSync   Healthy       Succeeded   <none>
+argo-rollouts-staging            Synced      Healthy       Succeeded   <none>
+argocd-ecr-credentials-staging   Synced      Healthy       Succeeded   <none>
+argocd-gateway-staging           Synced      Healthy       Succeeded   <none>
+argocd-image-updater-staging     Synced      Healthy       Succeeded   <none>
+auth-service-staging             OutOfSync   Healthy       Running     <none>
+aws-lb-controller-staging        Synced      Healthy       Succeeded   <none>
+backstage-staging                Synced      Healthy       Succeeded   <none>
+billing-service-staging          Synced      Degraded      Succeeded   <none>
+cert-manager-staging             Synced      Healthy       Succeeded   <none>
+cilium-staging                   Synced      Healthy       Succeeded   <none>
+crossplane-staging               Synced      Healthy       Succeeded   <none>
+e2e-staging                      Synced      Degraded      Failed      <none>
+elasticsearch-staging            Synced      Healthy       Succeeded   <none>
+external-dns-staging             Synced      Healthy       Succeeded   <none>
+external-secrets-staging         Synced      Healthy       Succeeded   <none>
+gateway-api-crds-staging         Synced      Healthy       Succeeded   <none>
+grafana-gateway-staging          Synced      Degraded      Succeeded   <none>
+infra-staging                    Synced      Healthy       Succeeded   <none>
+istio-staging                    OutOfSync   Healthy       Succeeded   <none>
+karpenter-staging                Synced      Healthy       Succeeded   <none>
+keda-staging                     Synced      Healthy       Succeeded   <none>
+keycloak-staging                 Synced      Healthy       Succeeded   <none>
+kibana-staging                   OutOfSync   Missing       Running     <none>
+logstash-staging                 Synced      Healthy       Succeeded   <none>
+loki-stack-staging               Synced      Healthy       Succeeded   <none>
+metrics-server-staging           Synced      Healthy       Succeeded   <none>
+nginx-gateway-staging            Synced      Healthy       Succeeded   <none>
+otel-collector-elk-staging       OutOfSync   Progressing   Succeeded   ConfigMap/otel-collector-config is part of applications argocd/otel-collector-elk-staging and otel-collector-grafana-staging
+otel-collector-grafana-staging   OutOfSync   Progressing   Succeeded   Deployment/otel-collector is part of applications argocd/otel-collector-grafana-staging and otel-collector-elk-staging
+platform-staging                 OutOfSync   Healthy       Running     <none>
+pod-identity-refresh             Synced      Healthy       Running     <none>
+prometheus-stack-staging         Synced      Degraded      Succeeded   <none>
+schema-registry-staging          Synced      Degraded      Succeeded   <none>
+snapshot-controller-staging      Synced      Healthy       Succeeded   <none>
+storage-staging                  Synced      Healthy       Succeeded   <none>
+subscription-service-staging     OutOfSync   Healthy       Running     <none>
+usage-service-staging            OutOfSync   Healthy       Succeeded   <none>
+velero-staging                   Synced      Healthy       Succeeded   <none>
+
+========== ArgoCD apps — full condition messages (only those with a message) ==========
+otel-collector-elk-staging: ConfigMap/otel-collector-config is part of applications argocd/otel-collector-elk-staging and otel-collector-grafana-staging
+otel-collector-elk-staging: ServiceAccount/otel-collector is part of applications argocd/otel-collector-elk-staging and otel-collector-grafana-staging
+otel-collector-grafana-staging: Deployment/otel-collector is part of applications argocd/otel-collector-grafana-staging and otel-collector-elk-staging
+otel-collector-grafana-staging: Service/otel-collector is part of applications argocd/otel-collector-grafana-staging and otel-collector-elk-staging
+
+========== Pods NOT Running/Completed (all namespaces) ==========
+airflow             airflow-staging-api-server-8657fb985f-56gnw                       0/1     Init:CrashLoopBackOff   17 (2m33s ago)   86m
+airflow             airflow-staging-dag-processor-784467cc49-zjtqc                    0/3     Init:CrashLoopBackOff   17 (78s ago)     84m
+airflow             airflow-staging-scheduler-bdbfdf68c-bhfrg                         0/2     Init:CrashLoopBackOff   17 (2m7s ago)    86m
+airflow             airflow-staging-triggerer-0                                       0/3     Init:CrashLoopBackOff   16 (3m38s ago)   84m
+kube-system         pod-identity-refresh-5knjc                                        0/1     ImagePullBackOff        0                111m
+logging             pre-install-kibana-staging-kibana-69gwc                           0/1     Error                   0                3h
+logging             pre-install-kibana-staging-kibana-b8ckf                           0/1     Error                   0                170m
+logging             pre-install-kibana-staging-kibana-cpmgn                           0/1     Error                   0                3h3m
+logging             pre-install-kibana-staging-kibana-cqvnq                           0/1     Error                   0                3h2m
+logging             pre-install-kibana-staging-kibana-dbkwx                           0/1     Error                   0                178m
+logging             pre-install-kibana-staging-kibana-mpbvd                           0/1     Error                   0                3h
+logging             pre-install-kibana-staging-kibana-qgf6x                           0/1     Error                   0                170m
+logging             pre-install-kibana-staging-kibana-qhc8n                           0/1     Error                   0                179m
+logging             pre-install-kibana-staging-kibana-tbtkm                           0/1     Error                   0                3h
+monitoring          otel-collector-5dbbdc5f4-6gt5p                                    0/1     CrashLoopBackOff        5 (18s ago)      3m28s
+monitoring          prometheus-stack-staging-grafana-7dd5dccf65-w2xpf                 2/3     CrashLoopBackOff        25 (3m4s ago)    111m
+saas-apps           agent-service-754458cd66-nxhv5                                    0/1     CrashLoopBackOff        6 (33s ago)      8m52s
+saas-apps           api-gateway-staging-opentelemetry-collector-agent-h85sr           0/1     Pending                 0                136m
+saas-apps           auth-service-db-migrate-2lsd4                                     0/1     Error                   0                4m4s
+saas-apps           auth-service-db-migrate-kscvp                                     0/1     Error                   0                3m50s
+saas-apps           auth-service-db-migrate-n287c                                     0/1     Error                   0                3m25s
+saas-apps           auth-service-db-migrate-qwd9h                                     0/1     Error                   0                2m41s
+saas-apps           billing-service-56b65c45bf-4b8z6                                  0/1     CrashLoopBackOff        13 (2m43s ago)   46m
+saas-apps           billing-service-56b65c45bf-m5n2g                                  0/1     CrashLoopBackOff        14 (42s ago)     46m
+saas-apps           subscription-service-db-migrate-5qpkw                             0/1     Error                   0                21s
+saas-apps           subscription-service-db-migrate-7zn2h                             0/1     Error                   0                10s
+schema-registry     schema-registry-7947d47c4-rx7hg                                   0/1     CrashLoopBackOff        39 (3m41s ago)   3h2m
+
+========== Warning events (all namespaces, newest 80) ==========
+saas-apps         25m         Warning   Failed                            pod/auth-service-db-migrate-9bxq4                             Error: ImagePullBackOff
+saas-apps         25m         Warning   Failed                            pod/auth-service-db-migrate-9bxq4                             Error: ErrImagePull
+saas-apps         25m         Warning   Failed                            pod/auth-service-db-migrate-9bxq4                             Failed to pull image "533267178572.dkr.ecr.us-east-1.amazonaws.com/auth-service:sha-8657411ff46d53e55749f6cfd3910b4104452758": rpc error: code = DeadlineExceeded desc = failed to pull and unpack image "533267178572.dkr.ecr.us-east-1.amazonaws.com/auth-service:sha-8657411ff46d53e55749f6cfd3910b4104452758": failed to resolve reference "533267178572.dkr.ecr.us-east-1.amazonaws.com/auth-service:sha-8657411ff46d53e55749f6cfd3910b4104452758": failed to do request: Head "https://533267178572.dkr.ecr.us-east-1.amazonaws.com/v2/auth-service/manifests/sha-8657411ff46d53e55749f6cfd3910b4104452758": dial tcp 54.144.72.226:443: i/o timeout
+argocd            25m         Warning   OperationCompleted                application/platform-staging                                  Sync operation to 089583718fa3d77e1e991e2d4a30bc371c94850e failed: one or more synchronization tasks completed unsuccessfully, reason: failed to create typed patch object (/saas-redis; elasticache.aws.upbound.io/v1beta1, Kind=UserGroup): .spec.forProvider.userIdsSelector: field not declared in schema (retried 7 times).
+saas-apps         25m         Warning   BackoffLimitExceeded              job/subscription-service-db-migrate                           Job has reached the specified backoff limit
+saas-apps         25m         Warning   Unhealthy                         pod/billing-service-56b65c45bf-4b8z6                          Readiness probe failed: Get "http://10.0.6.22:8082/healthz/ready": dial tcp 10.0.6.22:8082: connect: connection refused
+saas-apps         24m         Warning   BackoffLimitExceeded              job/auth-service-db-migrate                                   Job has reached the specified backoff limit
+saas-apps         24m         Warning   BackoffLimitExceeded              job/subscription-service-db-migrate                           Job has reached the specified backoff limit
+monitoring        24m         Warning   BackOff                           pod/otel-collector-5c95bc6b58-5wkl6                           Back-off restarting failed container otel-collector in pod otel-collector-5c95bc6b58-5wkl6_monitoring(d8bdb48c-97ea-4871-93b6-427b01f6c80d)
+saas-apps         23m         Warning   BackoffLimitExceeded              job/agent-service-db-migrate                                  Job has reached the specified backoff limit
+saas-apps         22m         Warning   BackoffLimitExceeded              job/auth-service-db-migrate                                   Job has reached the specified backoff limit
+saas-apps         22m         Warning   BackoffLimitExceeded              job/subscription-service-db-migrate                           Job has reached the specified backoff limit
+saas-apps         21m         Warning   BackoffLimitExceeded              job/agent-service-db-migrate                                  Job has reached the specified backoff limit
+saas-apps         20m         Warning   BackoffLimitExceeded              job/auth-service-db-migrate                                   Job has reached the specified backoff limit
+saas-apps         20m         Warning   BackoffLimitExceeded              job/subscription-service-db-migrate                           Job has reached the specified backoff limit
+saas-apps         18m         Warning   BackoffLimitExceeded              job/agent-service-db-migrate                                  Job has reached the specified backoff limit
+saas-apps         17m         Warning   BackoffLimitExceeded              job/auth-service-db-migrate                                   Job has reached the specified backoff limit
+saas-apps         17m         Warning   BackoffLimitExceeded              job/subscription-service-db-migrate                           Job has reached the specified backoff limit
+saas-apps         16m         Warning   FailedGetResourceMetric           horizontalpodautoscaler/keda-hpa-billing-service              failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+saas-apps         15m         Warning   Unhealthy                         pod/billing-service-56b65c45bf-m5n2g                          Readiness probe failed: Get "http://10.0.6.197:8082/healthz/ready": dial tcp 10.0.6.197:8082: connect: connection refused
+saas-apps         14m         Warning   BackoffLimitExceeded              job/agent-service-db-migrate                                  Job has reached the specified backoff limit
+monitoring        14m         Warning   BackOff                           pod/otel-collector-5c95bc6b58-vb9rg                           Back-off restarting failed container otel-collector in pod otel-collector-5c95bc6b58-vb9rg_monitoring(74bfa4ee-aef9-4f63-b7e6-f69a73ebe11e)
+monitoring        14m         Warning   BackOff                           pod/otel-collector-5dbbdc5f4-rvv9t                            Back-off restarting failed container otel-collector in pod otel-collector-5dbbdc5f4-rvv9t_monitoring(fca63886-1a75-4b63-aed9-511125743d09)
+saas-apps         13m         Warning   BackoffLimitExceeded              job/auth-service-db-migrate                                   Job has reached the specified backoff limit
+argocd            13m         Warning   OperationCompleted                application/auth-service-staging                              Sync operation to 0.1.8,ea1cc01c8d20c1f7d81ac6b0c28d7888fd8ba780 failed: one or more synchronization tasks completed unsuccessfully (retried 5 times).
+saas-apps         13m         Warning   BackoffLimitExceeded              job/subscription-service-db-migrate                           Job has reached the specified backoff limit
+argocd            13m         Warning   OperationCompleted                application/subscription-service-staging                      Sync operation to 0.1.8,ea1cc01c8d20c1f7d81ac6b0c28d7888fd8ba780 failed: one or more synchronization tasks completed unsuccessfully (retried 5 times).
+argocd            12m         Warning   OperationCompleted                application/kibana-staging                                    Sync operation to 089583718fa3d77e1e991e2d4a30bc371c94850e failed: one or more synchronization tasks completed unsuccessfully (retried 7 times).
+saas-apps         11m         Warning   BackoffLimitExceeded              job/subscription-service-db-migrate                           Job has reached the specified backoff limit
+saas-apps         11m         Warning   BackoffLimitExceeded              job/auth-service-db-migrate                                   Job has reached the specified backoff limit
+monitoring        11m         Warning   FailedCreatePodSandBox            pod/otel-collector-5c95bc6b58-2znmn                           Failed to create pod sandbox: rpc error: code = Unknown desc = failed to setup network for sandbox "3b46b83d38c849eccce22b5840eaf07eefa15ab93ad1c53a77af27230c315739": plugin type="aws-cni" name="aws-cni" failed (add): add cmd: failed to assign an IP address to container
+saas-apps         10m         Warning   FailedCreatePodSandBox            pod/subscription-service-db-migrate-p6flk                     Failed to create pod sandbox: rpc error: code = Unknown desc = failed to setup network for sandbox "622e4b104188c662cf14a82e5a1857c2d68aa0e97ab46ee5f85e9877d49d48e3": plugin type="aws-cni" name="aws-cni" failed (add): add cmd: failed to assign an IP address to container
+saas-apps         10m         Warning   Unhealthy                         pod/billing-service-56b65c45bf-4b8z6                          Liveness probe failed: Get "http://10.0.6.22:8082/healthz/live": dial tcp 10.0.6.22:8082: connect: connection refused
+monitoring        10m         Warning   BackOff                           pod/otel-collector-5c95bc6b58-2znmn                           Back-off restarting failed container otel-collector in pod otel-collector-5c95bc6b58-2znmn_monitoring(2508b866-ec9f-4331-9817-7eb05b5711fd)
+monitoring        9m52s       Warning   BackOff                           pod/otel-collector-5dbbdc5f4-4f55h                            Back-off restarting failed container otel-collector in pod otel-collector-5dbbdc5f4-4f55h_monitoring(3c73bda1-eab0-4734-a306-ff0b7ad70232)
+saas-apps         9m49s       Warning   BackoffLimitExceeded              job/auth-service-db-migrate                                   Job has reached the specified backoff limit
+saas-apps         9m47s       Warning   BackoffLimitExceeded              job/subscription-service-db-migrate                           Job has reached the specified backoff limit
+monitoring        9m46s       Warning   BackOff                           pod/otel-collector-5c95bc6b58-7kdhp                           Back-off restarting failed container otel-collector in pod otel-collector-5c95bc6b58-7kdhp_monitoring(f342719e-ef8e-4158-a176-6a4d93a5fbfc)
+monitoring        9m44s       Warning   BackOff                           pod/otel-collector-5dbbdc5f4-fsvht                            Back-off restarting failed container otel-collector in pod otel-collector-5dbbdc5f4-fsvht_monitoring(1d954687-59a3-4c31-ac01-76c27e009fa6)
+saas-apps         9m40s       Warning   BackoffLimitExceeded              job/agent-service-db-migrate                                  Job has reached the specified backoff limit
+argocd            9m34s       Warning   OperationCompleted                application/agent-service-staging                             Sync operation to 0.1.7,ea1cc01c8d20c1f7d81ac6b0c28d7888fd8ba780 failed: one or more synchronization tasks completed unsuccessfully (retried 5 times).
+monitoring        9m29s       Warning   FailedCreatePodSandBox            pod/otel-collector-5dbbdc5f4-qpr9c                            Failed to create pod sandbox: rpc error: code = Unknown desc = failed to setup network for sandbox "1e4b25385cdcb5a60380665503337c468140d8261b1d9443d023cfe730bc7492": plugin type="aws-cni" name="aws-cni" failed (add): add cmd: failed to assign an IP address to container
+saas-apps         9m26s       Warning   FailedCreatePodSandBox            pod/agent-service-db-migrate-m8tkb                            Failed to create pod sandbox: rpc error: code = Unknown desc = failed to setup network for sandbox "a49751dddf9a7754613dc4ae858ecdc92789cb47a11a39dc3aa675ee6f6e6434": plugin type="aws-cni" name="aws-cni" failed (add): add cmd: failed to assign an IP address to container
+monitoring        8m42s       Warning   BackOff                           pod/otel-collector-5c95bc6b58-jlstk                           Back-off restarting failed container otel-collector in pod otel-collector-5c95bc6b58-jlstk_monitoring(412d6cbf-eb59-4322-bb3b-4b8a0a5d2d51)
+saas-apps         8m5s        Warning   Unhealthy                         pod/agent-service-754458cd66-w6dlk                            Readiness probe failed: Get "http://10.0.6.200:8083/healthz/ready": dial tcp 10.0.6.200:8083: connect: connection refused
+saas-apps         8m1s        Warning   BackoffLimitExceeded              job/subscription-service-db-migrate                           Job has reached the specified backoff limit
+saas-apps         7m51s       Warning   BackoffLimitExceeded              job/auth-service-db-migrate                                   Job has reached the specified backoff limit
+saas-apps         7m8s        Warning   FailedComputeMetricsReplicas      horizontalpodautoscaler/keda-hpa-agent-service                invalid metrics (2 invalid out of 2), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+saas-apps         7m8s        Warning   FailedGetResourceMetric           horizontalpodautoscaler/keda-hpa-agent-service                failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+saas-apps         6m53s       Warning   FailedComputeMetricsReplicas      horizontalpodautoscaler/keda-hpa-agent-service                invalid metrics (2 invalid out of 2), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+saas-apps         6m53s       Warning   FailedGetResourceMetric           horizontalpodautoscaler/keda-hpa-agent-service                failed to get memory utilization: missing request for memory in container agent-service of Pod agent-service-754458cd66-nxhv5
+saas-apps         6m38s       Warning   FailedGetResourceMetric           horizontalpodautoscaler/keda-hpa-agent-service                failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+monitoring        6m          Warning   BackOff                           pod/otel-collector-5dbbdc5f4-qpr9c                            Back-off restarting failed container otel-collector in pod otel-collector-5dbbdc5f4-qpr9c_monitoring(907a8219-e399-4c18-aaf2-556f70777c4e)
+saas-apps         5m55s       Warning   BackoffLimitExceeded              job/subscription-service-db-migrate                           Job has reached the specified backoff limit
+monitoring        5m51s       Warning   BackOff                           pod/otel-collector-5c95bc6b58-2q2bs                           Back-off restarting failed container otel-collector in pod otel-collector-5c95bc6b58-2q2bs_monitoring(3c89bcfe-c237-4e59-908e-f7db932bd5df)
+saas-apps         5m33s       Warning   BackoffLimitExceeded              job/auth-service-db-migrate                                   Job has reached the specified backoff limit
+saas-apps         5m          Warning   FailedGetResourceMetric           horizontalpodautoscaler/keda-hpa-usage-service                failed to get cpu utilization: missing request for cpu in container usage-service of Pod usage-service-855f7db47c-xfrjh
+saas-apps         3m38s       Warning   FailedGetResourceMetric           horizontalpodautoscaler/keda-hpa-agent-service                failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+monitoring        3m29s       Warning   BackOff                           pod/otel-collector-5dbbdc5f4-ffk7h                            Back-off restarting failed container otel-collector in pod otel-collector-5dbbdc5f4-ffk7h_monitoring(321c0440-a05e-4cd2-b14a-5ec65fccea2f)
+monitoring        3m23s       Warning   BackOff                           pod/otel-collector-5c95bc6b58-fhgn6                           Back-off restarting failed container otel-collector in pod otel-collector-5c95bc6b58-fhgn6_monitoring(a5e9d0d1-c47e-4cd4-907c-dd85eeee38c8)
+saas-apps         3m10s       Warning   BackoffLimitExceeded              job/subscription-service-db-migrate                           Job has reached the specified backoff limit
+monitoring        3m2s        Warning   FailedCreatePodSandBox            pod/otel-collector-5c95bc6b58-nvcqr                           Failed to create pod sandbox: rpc error: code = Unknown desc = failed to setup network for sandbox "15ffc8a18cf19a23f1c2180fdb068760ade813db2704cc94fd49e51d4debb294": plugin type="aws-cni" name="aws-cni" failed (add): add cmd: failed to assign an IP address to container
+saas-apps         2m57s       Warning   UpdateFailed                      externalsecret/saas-e2e-env                                   error processing spec.data[1] (key: saas/e2e), err: key schema_registry_url does not exist in secret saas/e2e
+saas-apps         2m35s       Warning   BackoffLimitExceeded              job/auth-service-db-migrate                                   Job has reached the specified backoff limit
+airflow           2m33s       Warning   BackOff                           pod/airflow-staging-api-server-8657fb985f-56gnw               Back-off restarting failed container wait-for-airflow-migrations in pod airflow-staging-api-server-8657fb985f-56gnw_airflow(e7ac7008-176d-42a6-9146-e01584cbf639)
+airflow           2m19s       Warning   BackOff                           pod/airflow-staging-triggerer-0                               Back-off restarting failed container wait-for-airflow-migrations in pod airflow-staging-triggerer-0_airflow(d2262ec9-0a10-4d45-85d5-20fe00a008d6)
+airflow           2m7s        Warning   BackOff                           pod/airflow-staging-scheduler-bdbfdf68c-bhfrg                 Back-off restarting failed container wait-for-airflow-migrations in pod airflow-staging-scheduler-bdbfdf68c-bhfrg_airflow(5ab1a023-fe74-4f35-816a-c757151b784e)
+schema-registry   115s        Warning   BackOff                           pod/schema-registry-7947d47c4-rx7hg                           Back-off restarting failed container registry in pod schema-registry-7947d47c4-rx7hg_schema-registry(85c3646b-9f99-4a25-8fca-1748bd973327)
+saas-apps         114s        Warning   BackOff                           pod/agent-service-754458cd66-w6dlk                            Back-off restarting failed container agent-service in pod agent-service-754458cd66-w6dlk_saas-apps(41fba9ea-a6bb-455b-af75-9d52f488789b)
+saas-apps         114s        Warning   BackOff                           pod/agent-service-754458cd66-nxhv5                            Back-off restarting failed container agent-service in pod agent-service-754458cd66-nxhv5_saas-apps(8605be8a-8f9f-44e1-9fe3-28b6f3b21722)
+saas-apps         111s        Warning   FailedGetResourceMetric           horizontalpodautoscaler/keda-hpa-billing-service              failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+kube-system       104s        Warning   Failed                            pod/pod-identity-refresh-5knjc                                Error: ImagePullBackOff
+airflow           79s         Warning   BackOff                           pod/airflow-staging-dag-processor-784467cc49-zjtqc            Back-off restarting failed container wait-for-airflow-migrations in pod airflow-staging-dag-processor-784467cc49-zjtqc_airflow(1ad6a546-3a98-49d6-ad20-53b8ce325d94)
+monitoring        55s         Warning   BackOff                           pod/prometheus-stack-staging-grafana-7dd5dccf65-w2xpf         Back-off restarting failed container grafana in pod prometheus-stack-staging-grafana-7dd5dccf65-w2xpf_monitoring(e7d72be0-9613-4aa6-8a25-6447a12289d1)
+saas-apps         42s         Warning   BackOff                           pod/billing-service-56b65c45bf-m5n2g                          Back-off restarting failed container billing-service in pod billing-service-56b65c45bf-m5n2g_saas-apps(ffc374cf-4cdf-4dde-8abd-32490ee34729)
+saas-apps         32s         Warning   BackOff                           pod/billing-service-56b65c45bf-4b8z6                          Back-off restarting failed container billing-service in pod billing-service-56b65c45bf-4b8z6_saas-apps(9c33ac67-f732-4cc4-b025-7f06af53c2b8)
+monitoring        28s         Warning   BackOff                           pod/otel-collector-5c95bc6b58-nvcqr                           Back-off restarting failed container otel-collector in pod otel-collector-5c95bc6b58-nvcqr_monitoring(f372e9c8-a8cf-40d3-858a-1e039ea666f4)
+saas-apps         19s         Warning   FailedScheduling                  pod/api-gateway-staging-opentelemetry-collector-agent-h85sr   0/5 nodes are available: 1 Too many pods, 4 node(s) didn't satisfy plugin(s) [NodeAffinity]. preemption: 0/5 nodes are available: 1 No preemption victims found for incoming pod, 4 Preemption is not helpful for scheduling.
+monitoring        7s          Warning   BackOff                           pod/otel-collector-5dbbdc5f4-6gt5p                            Back-off restarting failed container otel-collector in pod otel-collector-5dbbdc5f4-6gt5p_monitoring(13b38328-2754-4d1b-b2e1-5a9e59e5a12c)
+saas-apps         0s          Warning   FailedGetResourceMetric           horizontalpodautoscaler/keda-hpa-usage-service                failed to get cpu utilization: missing request for cpu in container usage-service of Pod usage-service-855f7db47c-k25tz
+
+========== MIGRATION: auth-service (job + migrate pod logs) ==========
+auth-service-db-migrate           Failed     0/1           4m7s       4m7s
+Loaded Prisma config from prisma.config.ts.
+
+Error: Can't write to /app/node_modules/.pnpm/@prisma+engines@7.8.0/node_modules/@prisma/engines please make sure you install "prisma" with the right permissions.
+
+========== MIGRATION: billing-service (job + migrate pod logs) ==========
+(no job)
+(no migrate pod)
+
+========== MIGRATION: subscription-service (job + migrate pod logs) ==========
+subscription-service-db-migrate   Running    0/1           33s        33s
+Error during migration run:
+Error: Unable to open file: "/app/dist/data-source.js". Cannot find module '/app/dist/data-source.js'
+Require stack:
+- /app/node_modules/.pnpm/typeorm@0.3.31_pg@8.23.1_supports-color@8.1.1_ts-node@10.9.2_@types+node@25.9.9_typescript@5.9.3_/node_modules/typeorm/util/ImportUtils.js
+- /app/node_modules/.pnpm/typeorm@0.3.31_pg@8.23.1_supports-color@8.1.1_ts-node@10.9.2_@types+node@25.9.9_typescript@5.9.3_/node_modules/typeorm/commands/CommandUtils.js
+- /app/node_modules/.pnpm/typeorm@0.3.31_pg@8.23.1_supports-color@8.1.1_ts-node@10.9.2_@types+node@25.9.9_typescript@5.9.3_/node_modules/typeorm/commands/SchemaSyncCommand.js
+- /app/node_modules/.pnpm/typeorm@0.3.31_pg@8.23.1_supports-color@8.1.1_ts-node@10.9.2_@types+node@25.9.9_typescript@5.9.3_/node_modules/typeorm/cli.js
+    at CommandUtils.loadDataSource (/app/node_modules/.pnpm/typeorm@0.3.31_pg@8.23.1_supports-color@8.1.1_ts-node@10.9.2_@types+node@25.9.9_typescript@5.9.3_/node_modules/typeorm/commands/CommandUtils.js:21:19)
+    at async Object.handler (/app/node_modules/.pnpm/typeorm@0.3.31_pg@8.23.1_supports-color@8.1.1_ts-node@10.9.2_@types+node@25.9.9_typescript@5.9.3_/node_modules/typeorm/commands/MigrationRunCommand.js:40:26)
+
+========== MIGRATION: usage-service (job + migrate pod logs) ==========
+usage-service-db-migrate          Complete   1/1           6s         3m22s
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+
+========== MIGRATION: agent-service (job + migrate pod logs) ==========
+agent-service-db-migrate          Complete   1/1           27s        9m46s
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Get documentation at docs.liquibase.com       ##
+##  Get certified courses at learn.liquibase.com  ## 
+##                                                ##
+####################################################
+Starting Liquibase at 21:10:55 using Java 17.0.13 (version 4.31.0 #6261 built at 2025-01-14 14:24+0000)
+Liquibase Version: 4.31.0
+Liquibase Open Source 4.31.0 by Liquibase
+Running Changeset: changelog.sql::007-hybrid-search-fts-index::agent-service
+Running Changeset: changelog.sql::008-create-conversation-event-store::agent-service
+Running Changeset: changelog.sql::009-index-conversation-event-store-unpublished::agent-service
+Running Changeset: changelog.sql::010-create-conversation-snapshot::agent-service
+Running Changeset: changelog.sql::011-create-idempotency-keys::agent-service
+Running Changeset: changelog.sql::012-index-idempotency-keys-expiry::agent-service
+
+UPDATE SUMMARY
+Run:                          6
+Previously run:               7
+Filtered out:                 0
+-------------------------------
+Total change sets:           13
+
+Liquibase: Update has been successful. Rows affected: 6
+Liquibase command 'update' was executed successfully.
+
+========== AppDatabase claims (SYNCED/READY/CONNECTION-SECRET) ==========
+NAMESPACE   NAME              SYNCED   READY   CONNECTION-SECRET    AGE
+airflow     airflow           True     True    airflow-db           165m
+saas-apps   billing-service   True     True    billing-service-db   135m
+saas-apps   usage-service     True     True    usage-service-db     134m
+
+========== XAppDatabase composites (readiness + composed-resource errors) ==========
+NAME                    SYNCED   READY   CLAIM
+airflow-8dvrm           True     True    airflow
+billing-service-ttmlm   True     True    billing-service
+usage-service-v87l8     True     True    usage-service
+
+========== provider-sql managed resources (role/database/grant/extension) ==========
+database.postgresql.sql.crossplane.io/airflow      True    True     165m
+database.postgresql.sql.crossplane.io/billing-db   True    True     74m
+database.postgresql.sql.crossplane.io/usage-app    True    True     75m
+extension.postgresql.sql.crossplane.io/usage-app-pgcrypto    True    True     usage_app   pgcrypto    1.3       75m
+extension.postgresql.sql.crossplane.io/usage-app-uuid-ossp   True    True     usage_app   uuid-ossp   1.1       75m
+extension.postgresql.sql.crossplane.io/usage-app-vector      True    True     usage_app   vector      0.8.6     46m
+grant.postgresql.sql.crossplane.io/airflow-owner-grant      True    True     165m   airflow                   airflow      ["ALL"]
+grant.postgresql.sql.crossplane.io/billing-db-owner-grant   True    True     74m    billing_app               billing_db   ["ALL"]
+grant.postgresql.sql.crossplane.io/usage-app-owner-grant    True    True     75m    usage_app                 usage_app    ["ALL"]
+role.postgresql.sql.crossplane.io/airflow       True    True     -1           ["NOSUPERUSER","INHERIT","NOCREATEDB","NOCREATEROLE","LOGIN","NOREPLICATION","NOBYPASSRLS"]
+role.postgresql.sql.crossplane.io/billing-app   True    True     -1           ["NOSUPERUSER","INHERIT","NOCREATEDB","NOCREATEROLE","LOGIN","NOREPLICATION","NOBYPASSRLS"]
+role.postgresql.sql.crossplane.io/usage-app     True    True     -1           ["NOSUPERUSER","INHERIT","NOCREATEDB","NOCREATEROLE","LOGIN","NOREPLICATION","NOBYPASSRLS"]
+
+========== crossplane functions (installed/healthy/package) ==========
+NAME                   INSTALLED   HEALTHY   PACKAGE                                                                          AGE
+function-appcache      True        True      533267178572.dkr.ecr.us-east-1.amazonaws.com/function-appcache:sha-ff50f637      171m
+function-appdatabase   True        True      533267178572.dkr.ecr.us-east-1.amazonaws.com/function-appdatabase:sha-ff50f637   171m
+function-auto-ready    True        True      xpkg.upbound.io/crossplane-contrib/function-auto-ready:v0.4.2                    171m
+
+========== provider-sql admin connection secrets (host must be bare, no :port) ==========
+rds-airflow-admin endpoint=saas-airflow-db.c5gm6kgq2049.us-east-1.rds.amazonaws.com
+rds-billing-admin endpoint=saas-billing-db.c5gm6kgq2049.us-east-1.rds.amazonaws.com
+rds-usage-admin endpoint=saas-usage-db.c5gm6kgq2049.us-east-1.rds.amazonaws.com
+rds-auth-admin endpoint=saas-auth-db.c5gm6kgq2049.us-east-1.rds.amazonaws.com
+rds-subscription-admin endpoint=saas-subscription-db.c5gm6kgq2049.us-east-1.rds.amazonaws.com
+rds-agent-admin endpoint=saas-agent-db.c5gm6kgq2049.us-east-1.rds.amazonaws.com
+rds-keycloak-admin endpoint=keycloak-db.c5gm6kgq2049.us-east-1.rds.amazonaws.com
+rds-backstage-admin endpoint=saas-backstage-db.c5gm6kgq2049.us-east-1.rds.amazonaws.com
+
+========== KEYCLOAK pods + recent events ==========
+NAME                                      READY   STATUS    RESTARTS   AGE
+keycloak-0                                1/1     Running   0          86m
+keycloak-gateway-nginx-756cccc7cb-v8xnw   1/1     Running   0          86m
+
+========== BACKSTAGE pods + generated secret + auth errors ==========
+NAME                                       READY   STATUS    RESTARTS   AGE
+backstage-599478478b-mprg6                 1/1     Running   0          35m
+backstage-gateway-nginx-8689cfb6b8-5z5w6   1/1     Running   0          86m
+backstage-generated MISSING (OIDC clientSecret bootstrap did not run)
+{"contentLength":221,"date":"2026-12-09T20:48:08.695Z","httpVersion":"1.1","level":"info","message":"[2026-12-09T20:48:08.695Z] \"GET /api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production HTTP/1.1\" 503 221 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\"","method":"GET","service":"rootHttpRouter","status":503,"type":"incomingRequest","url":"/api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"}
+{"level":"error","message":"Request failed with status 503 Service has not started up yet","name":"ServiceUnavailableError","plugin":"auth","service":"backstage","stack":"ServiceUnavailableError: Service has not started up yet\n    at Timeout._onTimeout (/app/node_modules/@backstage/backend-defaults/dist/entrypoints/httpRouter/http/createLifecycleMiddleware.cjs.js:49:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)","type":"errorHandler"}
+{"level":"error","message":"Request failed with status 503 Service has not started up yet","name":"ServiceUnavailableError","plugin":"auth","service":"backstage","stack":"ServiceUnavailableError: Service has not started up yet\n    at Timeout._onTimeout (/app/node_modules/@backstage/backend-defaults/dist/entrypoints/httpRouter/http/createLifecycleMiddleware.cjs.js:49:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)","type":"errorHandler"}
+{"contentLength":221,"date":"2026-12-09T20:58:55.339Z","httpVersion":"1.1","level":"info","message":"[2026-12-09T20:58:55.339Z] \"GET /api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production HTTP/1.1\" 503 221 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\"","method":"GET","service":"rootHttpRouter","status":503,"type":"incomingRequest","url":"/api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"}
+{"level":"error","message":"Request failed with status 503 Service has not started up yet","name":"ServiceUnavailableError","plugin":"auth","service":"backstage","stack":"ServiceUnavailableError: Service has not started up yet\n    at Timeout._onTimeout (/app/node_modules/@backstage/backend-defaults/dist/entrypoints/httpRouter/http/createLifecycleMiddleware.cjs.js:49:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)","type":"errorHandler"}
+{"contentLength":221,"date":"2026-12-09T20:59:00.690Z","httpVersion":"1.1","level":"info","message":"[2026-12-09T20:59:00.690Z] \"GET /api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production HTTP/1.1\" 503 221 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\"","method":"GET","service":"rootHttpRouter","status":503,"type":"incomingRequest","url":"/api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"}
+{"level":"error","message":"Request failed with status 503 Service has not started up yet","name":"ServiceUnavailableError","plugin":"auth","service":"backstage","stack":"ServiceUnavailableError: Service has not started up yet\n    at Timeout._onTimeout (/app/node_modules/@backstage/backend-defaults/dist/entrypoints/httpRouter/http/createLifecycleMiddleware.cjs.js:49:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)","type":"errorHandler"}
+{"contentLength":221,"date":"2026-12-09T20:59:26.111Z","httpVersion":"1.1","level":"info","message":"[2026-12-09T20:59:26.111Z] \"GET /api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production HTTP/1.1\" 503 221 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\"","method":"GET","service":"rootHttpRouter","status":503,"type":"incomingRequest","url":"/api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"}
+{"level":"error","message":"Request failed with status 503 Service has not started up yet","name":"ServiceUnavailableError","plugin":"auth","service":"backstage","stack":"ServiceUnavailableError: Service has not started up yet\n    at Timeout._onTimeout (/app/node_modules/@backstage/backend-defaults/dist/entrypoints/httpRouter/http/createLifecycleMiddleware.cjs.js:49:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)","type":"errorHandler"}
+{"contentLength":221,"date":"2026-12-09T20:59:40.534Z","httpVersion":"1.1","level":"info","message":"[2026-12-09T20:59:40.534Z] \"GET /api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production HTTP/1.1\" 503 221 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\"","method":"GET","service":"rootHttpRouter","status":503,"type":"incomingRequest","url":"/api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"}
+{"level":"error","message":"Request failed with status 503 Service has not started up yet","name":"ServiceUnavailableError","plugin":"auth","service":"backstage","stack":"ServiceUnavailableError: Service has not started up yet\n    at Timeout._onTimeout (/app/node_modules/@backstage/backend-defaults/dist/entrypoints/httpRouter/http/createLifecycleMiddleware.cjs.js:49:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)","type":"errorHandler"}
+{"contentLength":221,"date":"2026-12-09T20:59:47.874Z","httpVersion":"1.1","level":"info","message":"[2026-12-09T20:59:47.874Z] \"GET /api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production HTTP/1.1\" 503 221 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\"","method":"GET","service":"rootHttpRouter","status":503,"type":"incomingRequest","url":"/api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"}
+{"level":"error","message":"Request failed with status 503 Service has not started up yet","name":"ServiceUnavailableError","plugin":"auth","service":"backstage","stack":"ServiceUnavailableError: Service has not started up yet\n    at Timeout._onTimeout (/app/node_modules/@backstage/backend-defaults/dist/entrypoints/httpRouter/http/createLifecycleMiddleware.cjs.js:49:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)","type":"errorHandler"}
+{"contentLength":221,"date":"2026-12-09T20:59:57.372Z","httpVersion":"1.1","level":"info","message":"[2026-12-09T20:59:57.372Z] \"GET /api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production HTTP/1.1\" 503 221 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\"","method":"GET","service":"rootHttpRouter","status":503,"type":"incomingRequest","url":"/api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"}
+{"level":"error","message":"Request failed with status 503 Service has not started up yet","name":"ServiceUnavailableError","plugin":"auth","service":"backstage","stack":"ServiceUnavailableError: Service has not started up yet\n    at Timeout._onTimeout (/app/node_modules/@backstage/backend-defaults/dist/entrypoints/httpRouter/http/createLifecycleMiddleware.cjs.js:49:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)","type":"errorHandler"}
+{"contentLength":221,"date":"2026-12-09T21:00:02.660Z","httpVersion":"1.1","level":"info","message":"[2026-12-09T21:00:02.660Z] \"GET /api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production HTTP/1.1\" 503 221 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\"","method":"GET","service":"rootHttpRouter","status":503,"type":"incomingRequest","url":"/api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"}
+{"level":"error","message":"Request failed with status 503 Service has not started up yet","name":"ServiceUnavailableError","plugin":"auth","service":"backstage","stack":"ServiceUnavailableError: Service has not started up yet\n    at Timeout._onTimeout (/app/node_modules/@backstage/backend-defaults/dist/entrypoints/httpRouter/http/createLifecycleMiddleware.cjs.js:49:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)","type":"errorHandler"}
+{"level":"error","message":"Request failed with status 503 Service has not started up yet","name":"ServiceUnavailableError","plugin":"auth","service":"backstage","stack":"ServiceUnavailableError: Service has not started up yet\n    at Timeout._onTimeout (/app/node_modules/@backstage/backend-defaults/dist/entrypoints/httpRouter/http/createLifecycleMiddleware.cjs.js:49:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)","type":"errorHandler"}
+{"contentLength":279,"date":"2026-12-09T21:00:08.151Z","httpVersion":"1.1","level":"info","message":"[2026-12-09T21:00:08.151Z] \"GET /api/auth/oidc/start?scope=openid%20profile%20email&origin=https%3A%2F%2Fbackstage.staging.freeeasycrypto.com&flow=popup&env=production HTTP/1.1\" 503 279 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\"","method":"GET","service":"rootHttpRouter","status":503,"type":"incomingRequest","url":"/api/auth/oidc/start?scope=openid%20profile%20email&origin=https%3A%2F%2Fbackstage.staging.freeeasycrypto.com&flow=popup&env=production","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"}
+{"level":"error","message":"Request failed with status 503 Service has not started up yet","name":"ServiceUnavailableError","plugin":"auth","service":"backstage","stack":"ServiceUnavailableError: Service has not started up yet\n    at Timeout._onTimeout (/app/node_modules/@backstage/backend-defaults/dist/entrypoints/httpRouter/http/createLifecycleMiddleware.cjs.js:49:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)","type":"errorHandler"}
+{"contentLength":221,"date":"2026-12-09T21:00:52.453Z","httpVersion":"1.1","level":"info","message":"[2026-12-09T21:00:52.453Z] \"GET /api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production HTTP/1.1\" 503 221 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\"","method":"GET","service":"rootHttpRouter","status":503,"type":"incomingRequest","url":"/api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"}
+{"level":"error","message":"Request failed with status 503 Service has not started up yet","name":"ServiceUnavailableError","plugin":"auth","service":"backstage","stack":"ServiceUnavailableError: Service has not started up yet\n    at Timeout._onTimeout (/app/node_modules/@backstage/backend-defaults/dist/entrypoints/httpRouter/http/createLifecycleMiddleware.cjs.js:49:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)","type":"errorHandler"}
+{"contentLength":221,"date":"2026-12-09T21:05:44.696Z","httpVersion":"1.1","level":"info","message":"[2026-12-09T21:05:44.696Z] \"GET /api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production HTTP/1.1\" 503 221 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\"","method":"GET","service":"rootHttpRouter","status":503,"type":"incomingRequest","url":"/api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"}
+{"level":"error","message":"Request failed with status 503 Service has not started up yet","name":"ServiceUnavailableError","plugin":"auth","service":"backstage","stack":"ServiceUnavailableError: Service has not started up yet\n    at Timeout._onTimeout (/app/node_modules/@backstage/backend-defaults/dist/entrypoints/httpRouter/http/createLifecycleMiddleware.cjs.js:49:16)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)","type":"errorHandler"}
+{"contentLength":221,"date":"2026-12-09T21:05:49.929Z","httpVersion":"1.1","level":"info","message":"[2026-12-09T21:05:49.929Z] \"GET /api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production HTTP/1.1\" 503 221 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\"","method":"GET","service":"rootHttpRouter","status":503,"type":"incomingRequest","url":"/api/auth/oidc/refresh?optional&scope=openid%20profile%20email&env=production","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"}
+
+========== NGF controller + GatewayClass + gateways ==========
+NAME                                                              READY   STATUS    RESTARTS   AGE
+pod/nginx-gateway-staging-nginx-gateway-fabric-57b5f8ffdf-vdm9g   1/1     Running   0          86m
+
+NAME                                                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx-gateway-staging-nginx-gateway-fabric   1/1     1            1           3h2m
+
+NAME                                                                    DESIRED   CURRENT   READY   AGE
+replicaset.apps/nginx-gateway-staging-nginx-gateway-fabric-577bb95b54   0         0         0       3h2m
+replicaset.apps/nginx-gateway-staging-nginx-gateway-fabric-57b5f8ffdf   1         1         1       107m
+NAME           CONTROLLER                                   ACCEPTED   AGE
+istio          istio.io/gateway-controller                  True       136m
+istio-remote   istio.io/unmanaged-gateway                   True       136m
+nginx          gateway.nginx.org/nginx-gateway-controller   True       3h2m
+NAMESPACE    NAME                CLASS   ADDRESS                                                                         PROGRAMMED   AGE
+argocd       argocd-gateway      nginx   k8s-argocd-argocdga-4473c5a791-a4cfd18ac7efe4fd.elb.us-east-1.amazonaws.com     True         3h3m
+backstage    backstage-gateway   nginx   k8s-backstag-backstag-1554d4d3de-50ebd96c14f4fc34.elb.us-east-1.amazonaws.com   True         166m
+keycloak     keycloak-gateway    nginx   k8s-keycloak-keycloak-ae32271a5c-85489a681647aded.elb.us-east-1.amazonaws.com   True         170m
+monitoring   grafana-gateway     nginx   k8s-monitori-grafanag-e2c6ce88d7-a1393daff35717d4.elb.us-east-1.amazonaws.com   True         171m
+saas-apps    saas-gateway        nginx   k8s-saasapps-saasgate-6b0941677f-8bfa97c92de4f533.elb.us-east-1.amazonaws.com   True         137m
+
+========== CERT-MANAGER issuer + certificates (Ready?) ==========
+NAME          ACME-SERVER
+letsencrypt   https://acme-v02.api.letsencrypt.org/directory
+NAMESPACE    NAME               READY   SECRET             AGE
+argocd       argocd-tls         True    argocd-tls         171m
+backstage    backstage-tls      True    backstage-tls      166m
+keycloak     keycloak-tls       True    keycloak-tls       171m
+monitoring   grafana-tls        True    grafana-tls        171m
+saas-apps    saas-app-api-tls   True    saas-app-api-tls   137m
+
+# END OF SWEEP

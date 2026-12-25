@@ -1,0 +1,6 @@
+# Git-files generator config for the flattened addons ApplicationSet.
+# The k6-operator only needs to exist (controller + TestRun CRD) before any load test
+# is launched; no workload depends on it at sync time (TestRuns are applied on demand,
+# see tests/). An early-ish wave installs the CRD before anything that might reference it.
+namespace: k6-operator
+syncWave: "-1"

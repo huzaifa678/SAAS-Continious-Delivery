@@ -1,0 +1,52 @@
+# k6-operator addon values. This is an UMBRELLA chart, so all overrides nest under the
+# dependency name `k6-operator:` (same pattern as gitops/infra/metrics-server).
+#
+# This addon installs ONLY the controller + CRDs. The actual load/strain tests are
+# TestRun CRs applied on demand (see tests/) — they are deliberately NOT Helm templates
+# here, so Argo CD never auto-syncs/prunes a one-shot test against the operator app.
+k6-operator:
+  # The addons ApplicationSet creates the destination namespace (CreateNamespace=true) and
+  # installs directly into it, so disable the chart's own Namespace object to avoid two
+  # managers of the same resource (ServerSideApply conflict / ownership churn).
+  namespace:
+    create: false
+
+  # Install the TestRun (+ PrivateLoadZone) CRDs with the release.
+  installCRDs: true
+
+  # Cluster-wide RBAC so the controller can launch TestRun jobs/pods in ANY namespace
+  # (e.g. a dedicated load-testing namespace), not only k6-operator.
+  rbac:
+    namespaced: false
+
+  manager:
+    replicas: 1
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 192Mi
+    # Baseline hardening to match the rest of the platform. readOnlyRootFilesystem is left
+    # off because the controller-runtime manager writes a temp cache; everything else is
+    # locked down.
+    containerSecurityContext:
+      runAsNonRoot: true
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
+      seccompProfile:
+        type: RuntimeDefault
+    podSecurityContext:
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+
+  # The operator's OWN /metrics. Left off: the signal that matters is the k6 *test* metrics,
+  # which the runner pods ship to Prometheus via remote-write (see tests/), not the
+  # controller's. Flip on to also scrape the controller (needs the ServiceMonitor CRD).
+  metrics:
+    serviceMonitor:
+      enabled: false

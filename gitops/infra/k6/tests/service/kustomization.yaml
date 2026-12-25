@@ -1,0 +1,21 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Runner pods land in the same namespace as the TestRun, so run in saas-apps: it's an
+# allowed namespace for the services' AuthorizationPolicy and gets Istio injection.
+namespace: saas-apps
+
+# The k6 script is a real .js file, turned into the ConfigMap the TestRun references.
+# disableNameSuffixHash keeps the name stable (TestRun is a CRD, so Kustomize can't rewrite
+# a hashed reference inside spec.script.configMap.name).
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+  - name: k6-http-load-script
+    files:
+      - http-load.js
+
+resources:
+  - testrun.yaml

@@ -1,0 +1,64 @@
+# HTTP/gRPC strain test against an in-cluster service. The script comes from the
+# configMapGenerator in kustomization.yaml (edit http-load.js, not inline YAML).
+# Runs in saas-apps so it's an allowed namespace for the services' AuthorizationPolicy
+# and can be sidecar-injected for STRICT mTLS. Apply with:  kubectl apply -k .
+apiVersion: k6.io/v1alpha1
+kind: TestRun
+metadata:
+  name: service-load
+spec:
+  parallelism: 2
+  script:
+    configMap:
+      name: k6-http-load-script   # generated (disableNameSuffixHash keeps the name stable)
+      file: http-load.js
+  arguments: --out experimental-prometheus-rw --tag testid=service-load
+  runner:
+    image: grafana/k6:0.49.0
+    metadata:
+      annotations:
+        # In-mesh so mTLS to the ClusterIP works. If the target services are NOT in the
+        # mesh (istio.enabled:false, no namespace injection), set this to "false" and
+        # ISTIO_QUIT=false below.
+        sidecar.istio.io/inject: "true"
+      labels:
+        app: k6-load
+    env:
+      # Point at any service: <svc>.saas-apps.svc.cluster.local (port 80). Services:
+      # billing-service / usage-service / auth-service / subscription-service / agent-service.
+      - name: TARGET_URL
+        value: "http://billing-service.saas-apps.svc.cluster.local"
+      - name: ENDPOINT
+        value: "/healthz/ready"
+      - name: METHOD
+        value: "GET"
+      # EVENT LOAD (Option A): flip METHOD to POST, point ENDPOINT at the route that
+      # publishes to Kafka, and send a payload — the service produces to MSK with its own
+      # IAM identity. Add AUTH_HEADER if the route needs a JWT.
+      # - name: METHOD
+      #   value: "POST"
+      # - name: ENDPOINT
+      #   value: "/v1/<publish-route>"
+      # - name: CONTENT_TYPE
+      #   value: "application/json"
+      # - name: BODY
+      #   value: '{"example":"event"}'
+      # - name: AUTH_HEADER
+      #   value: "Bearer <jwt>"
+      - name: VUS
+        value: "50"
+      - name: HOLD
+        value: "1m"
+      - name: ISTIO_QUIT
+        value: "true"
+      - name: K6_PROMETHEUS_RW_SERVER_URL
+        value: "http://prometheus-stack-kube-prom-prometheus.monitoring.svc.cluster.local:9090/api/v1/write"
+      - name: K6_PROMETHEUS_RW_TREND_STATS
+        value: "p(95),p(99),avg,max"
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: "1"
+        memory: 512Mi

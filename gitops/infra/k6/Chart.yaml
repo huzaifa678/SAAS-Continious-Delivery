@@ -1,0 +1,10 @@
+---
+apiVersion: v2
+name: k6
+description: Grafana k6-operator cluster addon (upstream chart) — installs the TestRun CRD + controller so load/strain tests run in-cluster as GitOps-managed CRs, with results shipped to the existing Prometheus/Grafana via remote-write.
+type: application
+version: 0.1.0
+dependencies:
+  - name: k6-operator
+    version: "4.7.0"
+    repository: https://grafana.github.io/helm-charts

@@ -1,0 +1,17 @@
+# Cluster error sweep  Wed Dec  9 21:15:50 UTC 2026
+context: arn:aws:eks:us-east-1:533267178572:cluster/saas-eks-test
+
+========== ArgoCD applications (sync / health / op / first-condition msg) ==========
+E1210 02:16:10.930893   56389 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://CB78E26E53590AA922995FF5AF53FF58.gr7.us-east-1.eks.amazonaws.com/api?timeout=20s\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+E1210 02:16:21.471139   56389 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://CB78E26E53590AA922995FF5AF53FF58.gr7.us-east-1.eks.amazonaws.com/api?timeout=20s\": dial tcp: lookup CB78E26E53590AA922995FF5AF53FF58.gr7.us-east-1.eks.amazonaws.com: no such host"
+E1210 02:16:41.472892   56389 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://CB78E26E53590AA922995FF5AF53FF58.gr7.us-east-1.eks.amazonaws.com/api?timeout=20s\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+E1210 02:16:51.478218   56389 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://CB78E26E53590AA922995FF5AF53FF58.gr7.us-east-1.eks.amazonaws.com/api?timeout=20s\": dial tcp: lookup CB78E26E53590AA922995FF5AF53FF58.gr7.us-east-1.eks.amazonaws.com: no such host"
+E1210 02:17:11.479012   56389 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://CB78E26E53590AA922995FF5AF53FF58.gr7.us-east-1.eks.amazonaws.com/api?timeout=20s\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+Unable to connect to the server: context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+
+========== Pods NOT Running/Completed (all namespaces) ==========
+(none)
+
+========== Warning events (all namespaces, newest 60) ==========
+
+========== MIGRATION: auth-service (job + migrate pod logs) ==========
