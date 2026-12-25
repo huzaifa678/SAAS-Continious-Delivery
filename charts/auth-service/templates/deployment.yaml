@@ -32,12 +32,12 @@ spec:
       - name: {{ $svc }}
         image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
         imagePullPolicy: Always
-        {{- with .Values.env }}
         env:
-        {{- range . }}
+        - name: PORT
+          value: {{ .Values.port | quote }}
+        {{- range .Values.env }}
         - name: {{ .name }}
           value: {{ .value | quote }}
-        {{- end }}
         {{- end }}
         {{- if .Values.externalSecret.enabled }}
         # Inject the Secrets-Manager-synced config (SPRING_DATASOURCE_URL, DB creds,
